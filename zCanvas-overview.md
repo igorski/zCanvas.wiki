@@ -1,9 +1,94 @@
-# zCanva
+This page documents the API available for zCanvas and zSprite-usage. First up an explanation : a **zCanvas** is basically a wrapper for the HTML5 <canvas>-element. Creating an instance of a zCanvas will create a new <canvas>-element which must be appended to your document manually (see public methods below).
 
-## "public" methods
+A zCanvas is the parent container of zSprites. A zSprite can be seen as a "drawable", in other words : an object that has a visual representation. This can be a photo or graphic, or in the context of a game, a bullet, character, etc. zSprites are _children_ of the zCanvas in a concept known as a display list. A zSprite is _only visible_ when it is present on the display list of the zCanvas. zSprites that are added before other sprites (and thus are at a lower index in the display list hierarchy) are visible BELOW the zSprites that are at a higher index to provide a convenient layering system. zSprites can also contain other zSprites, as such they have an internal display list, this allows you to interact with the parent sprite, and have the resulting actions (such as dragging) delegate to the sprites within its own display list.
 
-# zSprite
+User interactions (such as mouse actions or touch events) are monitored by the zCanvas. If an action applies to a sprite (for instance if the user presses the canvas and moves the cursor across, the zCanvas will check whether a sprite is present at the coordinate of the action and delegate the movement to the sprite (for instance to update the sprite's coordinates according to the pointer movement). User actions are NOT assigned by adding listeners to sprites, but by overriding the event handling methods of these (see below). This seems cumbersome, but greatly reduces overhead on the CPU by unnecessarily attaching listeners to the canvas, which is also silly as the sprites aren't actual "HTML objects" but merely pixels on the canvas.
 
-## "public" methods
+For additional interactions (for instance checking for collisions between objects, or pixel walking for extreme precision in collision detection) see the additional pages in this Wiki. 
+
+## zCanvas
+
+### "public" methods
+
+**zgor.zCanvas**( width, height, optionalAnimateable, optionalFrameRate )
+
+Constructs a new zCanvas-instance. width and height define the dimensions as numbers. optionalAnimateable is an optional boolean value (which defaults to false) that indicates whether the canvas will redraw its contents constantly (when true) or require the user to invoke a render manually. When creating visual content within the context of a render/game loop you'd likely want this to be true. optionalFrameRate defines the frame rate of the canvas, this will default to 60 and is only applicable if the canvas is animateable.
+
+**getElement**
+
+Will return the <canvas>-element which will render the contents of the zCanvas in the DOM. This element is created upon construction of a new zCanvas and can be appended to your page by using 
+_node.appendChild( zCanvasInstance.getElement() );_ where node is a HTMLElement.
+
+**addChild**( aChildSprite )
+
+This will append the given sprite (an instance of _zgor.ZSprite_) to the display list of the zCanvas. As such, the visual representation of the sprite will be rendered onto the canvas.
+
+**removeChild**( aChildSprite )
+
+Will remove the given sprite from the display list of the zCanvas. If it was present.
+
+**getChildAt**( index )
+
+Will retrieve a sprite from the display list at the given index number.
+
+**removeChildAt**( index )
+
+Will remove a sprite at the given index number from the display list.
+
+**getChildrenUnderPoint**( x, y, width, height, optionalOnlyCollidables )
+
+Will return an array of zSprite-Objects that are present at the given coordinate and rectangle. This can be used in conjunction with the zSprite _collideWith_-method for fast collision detection. x, y, width and height values are all numbers and relative to the zCanvas pane. optionalOnlyCollidables is an optional boolean (defaults to false). When only collidables are requested, the result will only contain the zSprites that are registered to be collidable (this will prevent background images from appearing in the result). 
+
+**numChildren**
+
+Will return the amount of children present on the zCanvas display list. Note this will NOT return the amount of children present within the zSprites' individual display lists.
+
+**contains**( aChildSprite )
+
+Will return a boolean indicating whether the given sprite is present on the zCanvas' display list.
+
+**getFrameRate**
+
+Will return the frame rate of the zCanvas.
+
+**getRenderInterval**
+
+Will return the time (in milliseconds) between each frame at the current zCanvas framerate. This can be queried by zSprites in case they require perfectly timed behaviour (NEVER use setTimeout or setInterval as the zCanvas' render loop is strictly timed and the only indiciation your need for calculating elapsed time!).
+
+**getWidth**
+
+Retrieves the width of the canvas
+
+**getHeight**
+
+Retrieves the height of the canvas
+
+**setDimensions**( width, height )
+
+Updates the dimensions of the canvas to match the given width and height.
+
+**isAnimateable**
+
+Returns whether the zCanvas has been instantiated to be animateable (when false, the zCanvas will require manual rendering when changing its visual contents).
+
+**update**
+
+Updates the visual contents of the zCanvas. Use only when the zCanvas isn't animateable (the contents of the canvas will be continually updated by the running render loop).
+
+**checkCollision**( aSprite, optRedValue, optGreenValue, optBlueValue, optAlphaValue, optX, optY, optWidth, optHeight )
+
+Pixel perfect collision detection that functions by walking the image contents. Have your zSprites query this method in case your application requires high precision for collision detection. This works by evaluating pixel colors, as such you must be sure the only time these colors occur onscreen, is to draw the sprite you want to test for (i.e. make sure only walls and floors are pure green, and only bullets are pure red, for instance).
+
+aSprite is the sprite you want to test collisions for. optRedValue, optGreenValue, optBlueValue and optAlphaValue are all optional numerical values in the RGBA spectrum (values between 0 - 255). When not requiring the test of certain colors, these values can be nulled. (i.e. if you only want to check for R value 255 at an alpha value of 255, you can null aGreenValue and aBlueValue to speed up the algorithm). optX and optY are optional coordinates (relative to the canvas) where the check should occur, this defaults to the current x- and y-coordinate of the given sprite. optWidth and optHeight will define the rectangle size of the pixel area, these will default to 1 (essentially resulting in checking one pixel to the left and right and above and below the given sprite). You can increase the optWidth and optHeight values to make the collision threshold less strict.
+
+This method will return one of four possible numbers. 0 indicates no collision occurred, 1 will indicate a horizontal collision, 2 will indicate a vertical collision while 3 will indicate a collision was detected on both the horizontal and vertical axis.
+
+**dispose**
+
+Inherited from the zCanvas' Disposable-prototype. Invoking this method will clean up all listeners attached to the canvas and in turn invoke the disposal of all added children.
+
+## zSprite
+
+### "public" methods
 
 TODO. ;)
