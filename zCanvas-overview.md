@@ -6,7 +6,7 @@ User interactions (such as mouse actions or touch events) are monitored by the z
 
 For additional interactions (for instance checking for collisions between objects, or pixel walking for extreme precision in collision detection) see the additional pages in this Wiki. 
 
-## zCanvas
+## zgor.ZCanvas
 
 ### "public" methods
 
@@ -87,7 +87,7 @@ This method will return one of four possible numbers. 0 indicates no collision o
 
 Inherited from the zCanvas' Disposable-prototype. Invoking this method will clean up all listeners attached to the canvas and in turn invoke the disposal of all added children.
 
-## zSprite
+## zgor.ZSprite
 
 ### "public" methods
 
