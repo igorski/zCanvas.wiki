@@ -14,7 +14,7 @@ constructor: **zgor.ZCanvas**( width, height, optionalAnimateable, optionalFrame
 
 Constructs a new zCanvas-instance. width and height define the dimensions as numbers. optionalAnimateable is an optional boolean value (which defaults to false) that indicates whether the canvas will redraw its contents constantly (when true) or require the user to invoke a render manually. When creating visual content within the context of a render/game loop you'd likely want this to be true. optionalFrameRate defines the frame rate of the canvas, this will default to 60 and is only applicable if the canvas is animateable.
 
-**getElement**
+**getElement()**
 
 Will return the <canvas>-element which will render the contents of the zCanvas in the DOM. This element is created upon construction of a new zCanvas and can be appended to your page by using 
 _node.appendChild( zCanvasInstance.getElement() );_ where node is a HTMLElement.
@@ -39,7 +39,7 @@ Will remove a sprite at the given index number from the display list.
 
 Will return an array of zSprite-Objects that are present at the given coordinate and rectangle. This can be used in conjunction with the zSprite _collideWith_-method for fast collision detection. x, y, width and height values are all numbers and relative to the zCanvas pane. optionalOnlyCollidables is an optional boolean (defaults to false). When only collidables are requested, the result will only contain the zSprites that are registered to be collidable (this will prevent background images from appearing in the result). 
 
-**numChildren**
+**numChildren()**
 
 Will return the amount of children present on the zCanvas display list. Note this will NOT return the amount of children present within the zSprites' individual display lists.
 
@@ -47,19 +47,19 @@ Will return the amount of children present on the zCanvas display list. Note thi
 
 Will return a boolean indicating whether the given sprite is present on the zCanvas' display list.
 
-**getFrameRate**
+**getFrameRate()**
 
 Will return the frame rate of the zCanvas.
 
-**getRenderInterval**
+**getRenderInterval()**
 
 Will return the time (in milliseconds) between each frame at the current zCanvas framerate. This can be queried by zSprites in case they require perfectly timed behaviour (NEVER use setTimeout or setInterval as the zCanvas' render loop is strictly timed and the only indiciation your need for calculating elapsed time!).
 
-**getWidth**
+**getWidth()**
 
 Retrieves the width of the canvas
 
-**getHeight**
+**getHeight()**
 
 Retrieves the height of the canvas
 
@@ -67,11 +67,11 @@ Retrieves the height of the canvas
 
 Updates the dimensions of the canvas to match the given width and height.
 
-**isAnimateable**
+**isAnimateable()**
 
 Returns whether the zCanvas has been instantiated to be animateable (when false, the zCanvas will require manual rendering when changing its visual contents).
 
-**update**
+**update()**
 
 Updates the visual contents of the zCanvas. Use only when the zCanvas isn't animateable (the contents of the canvas will be continually updated by the running render loop).
 
@@ -83,7 +83,7 @@ aSprite is the sprite you want to test collisions for. optRedValue, optGreenValu
 
 This method will return one of four possible numbers. 0 indicates no collision occurred, 1 will indicate a horizontal collision, 2 will indicate a vertical collision while 3 will indicate a collision was detected on both the horizontal and vertical axis.
 
-**dispose**
+**dispose()**
 
 Inherited from the zCanvas' Disposable-prototype. Invoking this method will clean up all listeners attached to the canvas and in turn invoke the disposal of all added children.
 
