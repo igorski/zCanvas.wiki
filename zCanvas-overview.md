@@ -218,4 +218,14 @@ Inherited from the zSprite' Disposable-prototype. Invoking this method will also
 
 ### "public" properties
 
-TODO. ;)
+collidable
+
+boolean indicating whether this zSprite can collide (will be queried by collision detection routines).
+
+isDragging
+
+boolean indicating whether this zSprite is currently being dragged.
+
+canvas
+
+A reference to the zCanvas. If the zSprite is not present on a display list (either of the zCanvas or on another zSprite that is present on the zCanvas) this will be null.
