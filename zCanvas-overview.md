@@ -131,13 +131,13 @@ Returns the height the zSprite occupies on the zCanvas.
 
 Returns an Object describing the bounding box the zSprite occupies on the zCanvas (contains properties "left" and "top" describing the x- and y-coordinate and properties "width" and "height" describing the width and height).
 
-**update**( canvasContext, timestamp )
+**update**( timestamp )
 
-This is the method that is invoked by the zCanvas prior to calling the draw-method. This method can be used to update the state and properties of the zSprite for the next render cycle. The first argument is a reference to the 2D context of the zCanvas, while the second argument is a timestamp. The timestamp can be used for calculating properties that should change over time. Using this timestamp has the benefit that no expensive timeouts or intervallic methods have to be used and that your animations will be synced strictly to a clock, which is convenient when the application loses focus (for instance if the user switches tabs in the browser). A likely use case for this method is to update the location of a self-moving Object, or to check for collisions with other zSprites and update the state accordingly (more on collision detection [here](https://github.com/igorski/zCanvas/wiki/Collision-detection)).
+This is the method that is invoked by the zCanvas prior to calling the draw-method and can be used to update the state and properties of the zSprite for the next render cycle. The timestamp can be used for calculating properties that should change over time. Using this timestamp has the benefit that no expensive timeouts or intervallic methods have to be used and that your animations will be synced strictly to a clock, which is convenient when the application loses focus (for instance if the user switches tabs in the browser). A likely use case for this method is to update the location of a self-moving Object, or to check for collisions with other zSprites and update the state accordingly (more on collision detection [here](https://github.com/igorski/zCanvas/wiki/Collision-detection)).
 
-**draw**( canvasContext, timestamp )
+**draw**( canvasContext )
 
-This is the method that will actually render the zSprite onto the zCanvas so we can actually see it on screen. This method shouldn't be invoked manually as it is invoked by the zCanvas' render cycle. The first argument is a reference to the 2D context of the zCanvas, while the second argument is a timestamp. The visual representation of the zSprite can be drawn straight onto the canvasContext, while the timestamp can be used for calculating properties that should change over time. The timestamp can be used as before in the update-method (described above), but it is recommended that the updating of properties should occur in that method as it is the preparation of the render.
+This is the method that will actually render the zSprite onto the zCanvas so we can actually see it on screen. This method shouldn't be invoked manually as it is invoked by the zCanvas' render cycle. The canvasContext is a reference to the 2D context of the zCanvas on which we can render the visual representation of the zSprite.
 
 **collidesWith**( anotherZSprite )
 
