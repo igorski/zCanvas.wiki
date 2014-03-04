@@ -222,14 +222,14 @@ Invoked by the zCanvas whenever the user interacts with the canvas, this method 
 
 ### "public" properties
 
-collidable
+**collidable**
 
 boolean indicating whether this zSprite can collide (will be queried by collision detection routines).
 
-isDragging
+**isDragging**
 
 boolean indicating whether this zSprite is currently being dragged.
 
-canvas
+**canvas**
 
 A reference to the zCanvas. If the zSprite is not present on a display list (either of the zCanvas or on another zSprite that is present on the zCanvas) this will be null.
