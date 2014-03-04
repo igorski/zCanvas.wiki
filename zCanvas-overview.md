@@ -105,8 +105,22 @@ This is the method that is invoked by the zCanvas prior to calling the draw-meth
 
 **draw**( canvasContext, timestamp )
 
-This is the method that will actually render the zSprite onto the zCanvas so we can actually see it on screen. This method shouldn't be invoked manually as it is invoked by the zCanvas' render cycle. The first argument is a reference to the 2D context of the zCanvas, while the second argument is a timestamp. The visual representation of the zSprite can be drawn straight onto the canvasContext, while the timestamp can be used for calculating properties that should change over time. The timestamp can be used as before in the update-method (described above), but it is recommended that the updating of properties should occur in that method.
+This is the method that will actually render the zSprite onto the zCanvas so we can actually see it on screen. This method shouldn't be invoked manually as it is invoked by the zCanvas' render cycle. The first argument is a reference to the 2D context of the zCanvas, while the second argument is a timestamp. The visual representation of the zSprite can be drawn straight onto the canvasContext, while the timestamp can be used for calculating properties that should change over time. The timestamp can be used as before in the update-method (described above), but it is recommended that the updating of properties should occur in that method as it is the preparation of the render.
 
+**collidesWith**( anotherZSprite )
+
+Queries whether the given other zSprite collides with this zSprite-instance, returns a boolean true/false value. This collision checks whether the bounding box of the given sprite overlaps the bounding box of this sprite. If one of either sprites has large transparent areas and you require maximum accuracy, it might be recommend to check collision at [the pixel level](https://github.com/igorski/zCanvas/wiki/Collision-detection).
+
+**collidesWithEdge**( anotherZSprite, edge )
+
+A fast query to check whether the given other zSprite collides with an edge of this zSprite-instance. Returns boolean true/false. Edge is a number with one of four possible values:
+
+* 0 : left
+* 1 : above
+* 2 : right
+* 3 : below
+
+which are relative to the edge of the current zSprite instance. NOTE : this method is designed to work with the "getChildrenUnderPoint"-method of the zCanvas, providing it with anotherZSprite that is outside of this range will lead to unexpected, inaccurate results.
 
 ### "public" properties
 
