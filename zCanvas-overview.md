@@ -93,6 +93,22 @@ Inherited from the zCanvas' Disposable-prototype. Invoking this method will clea
 
 constructor: **zgor.ZSprite**( x, y, width, height, optionalImage, optionalIsCollidable )
 
-Will construct a new ZSprite-instance. x and y define the coordinates of the sprite while width and height describes the dimensions it occupies on the zCanvas. OptionalImage can be either a HTMLImageElement or a base64 encoded string. All formats that are supported by HTML (i.e. .jpg, .gif, .png) are supported. Not passing an image will result in nothing being rendered on the zCanvas (unless of course you extend this zSprite with custom draw logic, which is preferred for graphics).
+Will construct a new ZSprite-instance. x and y define the coordinates of the sprite while width and height describe the dimensions it occupies on the zCanvas. OptionalImage can be either an HTMLImageElement or a base64-encoded string of image data. All formats that are supported by HTML (i.e. .jpg, .gif, .png) are supported. Not passing an image will result in nothing being rendered on the zCanvas (unless you extend this zSprite with custom draw logic (see below) and use it to draw graphics instead of rendering an image). OptionalIsCollidable is a boolean value indicating whether this zSprite is elligible for collision checks (more on this later), this defaults to false.
+
+**setDraggable**( value, optionalKeepInBounds )
+
+Toggle the draggable mode of this sprite. If boolean value is true, this sprite receives to mouse / touch events and can be dragged as long as the mouse / touch pointer is held down. optionalKeepInBounds is another boolean indicating whether this zSprite must remain within the bounds of either the zCanvas or the manually set constraint (more on the constraint later), this prevents the zSprite from being moved off-screen.
+
+**update**( canvasContext, timestamp )
+
+This is the method that is invoked by the zCanvas prior to calling the draw-method. The first argument is a reference to the 2D context of the zCanvas, while the second argument is a timestamp. The timestamp can be used for calculating properties that should change over time. Using this timestamp has the benefit that no expensive timeouts or intervallic methods have to be used and that your animations will be synced strictly to a clock, which is convenient when the application loses focus (for instance if the user switches tabs in the browser).
+
+**draw**( canvasContext, timestamp )
+
+This is the method that will actually render the zSprite onto the zCanvas so we can actually see it on screen. This method shouldn't be invoked manually as it is invoked by the zCanvas' render cycle. The first argument is a reference to the 2D context of the zCanvas, while the second argument is a timestamp. The visual representation of the zSprite can be drawn straight onto the canvasContext, while the timestamp can be used for calculating properties that should change over time. Using this timestamp has the benefit that no expensive timeouts or intervallic methods have to be used and that your animations will be synced strictly to a clock, which is convenient when the application loses focus (for instance if the user switches tabs in the browser).
+
+
+
+### "public" properties
 
 TODO. ;)
