@@ -99,6 +99,34 @@ Will construct a new ZSprite-instance. x and y define the coordinates of the spr
 
 Toggle the draggable mode of this sprite. If boolean value is true, this sprite receives to mouse / touch events and can be dragged as long as the mouse / touch pointer is held down. optionalKeepInBounds is another boolean indicating whether this zSprite must remain within the bounds of either the zCanvas or the manually set constraint (more on the constraint later), this prevents the zSprite from being moved off-screen.
 
+**getX()**
+
+Returns the x-coordinate (number) of the zSprite.
+
+**setX( value )**
+
+Sets the x-coordinate (number) of the zSprite.
+
+**getY()**
+
+Returns the y-coordinate (number) of the zSprite.
+
+**setY( value )**
+
+Sets the y-coordinate (number) of the zSprite.
+
+**getWidth()**
+
+Returns the width the zSprite occupies on the zCanvas.
+
+**getHeight()**
+
+Returns the height the zSprite occupies on the zCanvas.
+
+**getBounds()**
+
+Returns an Object describing the bounding box the zSprite occupies on the zCanvas (contains properties "left" and "top" describing the x- and y-coordinate and properties "width" and "height" describing the width and height).
+
 **update**( canvasContext, timestamp )
 
 This is the method that is invoked by the zCanvas prior to calling the draw-method. This method can be used to update the state and properties of the zSprite for the next render cycle. The first argument is a reference to the 2D context of the zCanvas, while the second argument is a timestamp. The timestamp can be used for calculating properties that should change over time. Using this timestamp has the benefit that no expensive timeouts or intervallic methods have to be used and that your animations will be synced strictly to a clock, which is convenient when the application loses focus (for instance if the user switches tabs in the browser). A likely use case for this method is to update the location of a self-moving Object, or to check for collisions with other zSprites and update the state accordingly (more on collision detection [here](https://github.com/igorski/zCanvas/wiki/Collision-detection)).
@@ -128,7 +156,53 @@ NOTE : this method is designed to work with the "getChildrenUnderPoint"-method o
 
 Updates / replaces the image contents of the zSprite. imageSource can be either an HTMLImageElement or a base64-encoded string of image data. optionalNewWidth and optionalNewHeight can be given in case the dimensions of the zSprite are to be altered to match the new image source.
 
+**setParent( anotherZSprite )**
 
+Sets a reference to the parent sprite in case this ZSprite is stacked onto the display list of another ZSprite. Should never be invoked manually but is invoked automatically during addChild / removeChild-operations.
+
+**getParent()**
+
+Retrieves the zSprite this sprite is stacked on to or the zCanvas if the sprite is a direct child of the zCanvas display list. 
+
+**addChild**( aChildSprite )
+
+This will append the given sprite  to the display list of this zSprite. As such, the visual representation of the given child sprite will be rendered onto the canvas.
+
+**removeChild**( aChildSprite )
+
+Will remove the given sprite from the display list of the zSprite. If it was present.
+
+**getChildAt**( index )
+
+Will retrieve a sprite from the display list at the given index number.
+
+**removeChildAt**( index )
+
+Will remove a sprite at the given index number from the display list.
+
+**numChildren**
+
+Will return the amount of children present on this zSprites display list.
+
+**contains**( aChildSprite )
+
+Will return a boolean indicating whether the given sprite is present on the zSprites display list.
+
+### event handlers
+
+These are invoked by the zCanvas when applicable (for instance "handleMove" is invoked when the draggable state of the zSprite is set to true). As such you don't have to add custom event listeners to a zSprite, but can override these methods in your zSprite instances / deriving classes.
+
+**handlePress( x, y )**
+
+Invoked when the user clicks / touches this sprite. This should be seen as a "down" handler. x and y describe the coordinates of the pointer during the interaction.
+
+**handleRelease()**
+
+Invoked when the user releases the click / touch of this sprite.
+
+**handleClick()**
+
+Invoked when the user clicks / taps this sprite. This indicates press and release have followed eachother within a 250 ms window.
 
 ### "public" properties
 
