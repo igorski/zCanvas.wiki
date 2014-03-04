@@ -14,6 +14,10 @@ constructor: **zgor.ZCanvas**( width, height, optionalAnimateable, optionalFrame
 
 Constructs a new zCanvas-instance. width and height define the dimensions as numbers. optionalAnimateable is an optional boolean value (which defaults to false) that indicates whether the canvas will redraw its contents constantly (when true) or require the user to invoke a render manually. When creating visual content within the context of a render/game loop you'd likely want this to be true. optionalFrameRate defines the frame rate of the canvas, this will default to 60 and is only applicable if the canvas is animateable.
 
+**insertInPage( container )**
+
+Will add the zCanvas into the HTML page by appending its canvas-element into the supplied container (which is a DOM node / HTML Element). This will make the canvas actually visible on-screen ;-)
+
 **getElement()**
 
 Will return the <canvas>-element which will render the contents of the zCanvas in the DOM. This element is created upon construction of a new zCanvas and can be appended to your page by using 
