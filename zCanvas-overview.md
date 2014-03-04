@@ -10,7 +10,7 @@ For additional interactions (for instance checking for collisions between object
 
 ### "public" methods
 
-**zgor.zCanvas**( width, height, optionalAnimateable, optionalFrameRate )
+constructor: **zgor.ZCanvas**( width, height, optionalAnimateable, optionalFrameRate )
 
 Constructs a new zCanvas-instance. width and height define the dimensions as numbers. optionalAnimateable is an optional boolean value (which defaults to false) that indicates whether the canvas will redraw its contents constantly (when true) or require the user to invoke a render manually. When creating visual content within the context of a render/game loop you'd likely want this to be true. optionalFrameRate defines the frame rate of the canvas, this will default to 60 and is only applicable if the canvas is animateable.
 
@@ -90,5 +90,9 @@ Inherited from the zCanvas' Disposable-prototype. Invoking this method will clea
 ## zgor.ZSprite
 
 ### "public" methods
+
+constructor: **zgor.ZSprite**( x, y, width, height, optionalImage, optionalIsCollidable )
+
+Will construct a new ZSprite-instance. x and y define the coordinates of the sprite while width and height describes the dimensions it occupies on the zCanvas. OptionalImage can be either a HTMLImageElement or a base64 encoded string. All formats that are supported by HTML (i.e. .jpg, .gif, .png) are supported. Not passing an image will result in nothing being rendered on the zCanvas (unless of course you extend this zSprite with custom draw logic, which is preferred for graphics).
 
 TODO. ;)
