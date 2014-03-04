@@ -192,6 +192,10 @@ Will return the amount of children present on this zSprites display list.
 
 Will return a boolean indicating whether the given sprite is present on the zSprites display list.
 
+**dispose**
+
+Inherited from the zSprite' Disposable-prototype. Invoking this method will also invoke the disposal of all added children. For custom cleanups the "protected" _disposeInternal_-method should be overridden (for instance if your zSprites references other objects who would otherwise remain in memory, i.e. with listeners).
+
 ### event handlers
 
 These are invoked by the zCanvas when applicable (for instance "handleMove" is invoked when the draggable state of the zSprite is set to true). As such you don't have to add custom event listeners to a zSprite, but can override these methods in your zSprite instances / deriving classes.
@@ -215,10 +219,6 @@ Invoked when the user moves the mouse / touch pointer when the pointer is held d
 **handleInteraction( x, y, event )**
 
 Invoked by the zCanvas whenever the user interacts with the canvas, this method basically performs internal checks to see whether the user interaction applies to this zSprite (for instance : to start dragging). This method is only to be overridden when you need very custom behaviour in your zSprite. In most cases, it will suffice to override the above handlers instead.
-
-**dispose**
-
-Inherited from the zSprite' Disposable-prototype. Invoking this method will also invoke the disposal of all added children. For custom cleanups the "protected" _disposeInternal_-method should be overridden (for instance if your zSprites references other objects who would otherwise remain in memory, i.e. with listeners).
 
 ### "public" properties
 
