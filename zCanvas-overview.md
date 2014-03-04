@@ -204,6 +204,18 @@ Invoked when the user releases the click / touch of this sprite.
 
 Invoked when the user clicks / taps this sprite. This indicates press and release have followed eachother within a 250 ms window.
 
+**handleMove( x, y )**
+
+Invoked when the user moves the mouse / touch pointer when the pointer is held down (i.e. "handleRelease" hasn't fired) and the sprite is draggable. x and y correspond the coordinates of the pointer. When bounds or constraints have been imposed the default behaviour of this method will ensure the sprite remains within the visible area of the zCanvas. You're likely not going to override this unless you really know what it is you want to achieve ;)
+
+**handleInteraction( x, y, event )**
+
+Invoked by the zCanvas whenever the user interacts with the canvas, this method basically performs internal checks to see whether the user interaction applies to this zSprite (for instance : to start dragging). This method is only to be overridden when you need very custom behaviour in your zSprite. In most cases, it will suffice to override the above handlers instead.
+
+**dispose**
+
+Inherited from the zSprite' Disposable-prototype. Invoking this method will also invoke the disposal of all added children. For custom cleanups the "protected" _disposeInternal_-method should be overridden (for instance if your zSprites references other objects who would otherwise remain in memory, i.e. with listeners).
+
 ### "public" properties
 
 TODO. ;)
