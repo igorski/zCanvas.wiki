@@ -120,7 +120,15 @@ A fast query to check whether the given other zSprite collides with an edge of t
 * 2 : right
 * 3 : below
 
-which are relative to the edge of the current zSprite instance. NOTE : this method is designed to work with the "getChildrenUnderPoint"-method of the zCanvas, providing it with anotherZSprite that is outside of this range will lead to unexpected, inaccurate results.
+which are relative to the edge of the current zSprite instance. A use case for this method could be (in a game context) checking whether a character zSprite is touching a floor zSprite (by testing for edge 1, i.e. below the character sprite) and omit altering it's y-position (gravity causing it to "fall" when not touching any floor).
+
+NOTE : this method is designed to work with the "getChildrenUnderPoint"-method of the zCanvas, providing it with anotherZSprite that is outside of this range will lead to unexpected, inaccurate results.
+
+**updateImage**( imageSource, optionalNewWidth, optionalNewHeight )
+
+Updates / replaces the image contents of the zSprite. imageSource can be either an HTMLImageElement or a base64-encoded string of image data. optionalNewWidth and optionalNewHeight can be given in case the dimensions of the zSprite are to be altered to match the new image source.
+
+
 
 ### "public" properties
 
