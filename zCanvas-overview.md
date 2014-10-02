@@ -6,11 +6,11 @@ User interactions (such as mouse actions or touch events) are monitored by the z
 
 For additional interactions (for instance checking for collisions between objects, or pixel walking for extreme precision in collision detection) see the additional pages in this Wiki. 
 
-## zgor.ZCanvas
+## zCanvas
 
 ### "public" methods
 
-constructor: **zgor.ZCanvas**( width, height, optionalAnimateable, optionalFrameRate )
+constructor: **zCanvas**( width, height, optionalAnimateable, optionalFrameRate )
 
 Constructs a new zCanvas-instance. width and height define the dimensions as numbers. optionalAnimateable is an optional boolean value (which defaults to false) that indicates whether the canvas will redraw its contents constantly (when true) or require the user to invoke a render manually. When creating visual content within the context of a render/game loop you'd likely want this to be true. optionalFrameRate defines the frame rate of the canvas, this will default to 60 and is only applicable if the canvas is animateable.
 
@@ -25,7 +25,7 @@ _node.appendChild( zCanvasInstance.getElement() );_ where node is a HTMLElement.
 
 **addChild**( aChildSprite )
 
-This will append the given sprite (an instance of _zgor.ZSprite_) to the display list of the zCanvas. As such, the visual representation of the sprite will be rendered onto the canvas.
+This will append the given sprite (an instance of _zSprite_) to the display list of the zCanvas. As such, the visual representation of the sprite will be rendered onto the canvas.
 
 **removeChild**( aChildSprite )
 
@@ -91,11 +91,11 @@ This method will return one of four possible numbers. 0 indicates no collision o
 
 Inherited from the zCanvas' Disposable-prototype. Invoking this method will clean up all listeners attached to the canvas and in turn invoke the disposal of all added children.
 
-## zgor.ZSprite
+## zSprite
 
 ### "public" methods
 
-constructor: **zgor.ZSprite**( x, y, width, height, optionalImage, optionalIsCollidable )
+constructor: **zSprite**( x, y, width, height, optionalImage, optionalIsCollidable )
 
 Will construct a new ZSprite-instance. x and y define the coordinates of the sprite while width and height describe the dimensions it occupies on the zCanvas. OptionalImage can be either an HTMLImageElement or a base64-encoded string of image data. All formats that are supported by HTML (i.e. .jpg, .gif, .png) are supported. Not passing an image will result in nothing being rendered on the zCanvas (unless you extend this zSprite with custom draw logic (see below) and use it to draw graphics instead of rendering an image). OptionalIsCollidable is a boolean value indicating whether this zSprite is elligible for collision checks (more on this later), this defaults to false.
 
