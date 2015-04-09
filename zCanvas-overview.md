@@ -105,9 +105,9 @@ Inherited from the zCanvas' Disposable-prototype. Invoking this method will clea
 
 ### constructor
 
-    zSprite( x, y, width, height, optionalImage, optionalIsCollidable )
+    zSprite( x, y, width, height, optionalImage, optionalIsCollidable, optionalMask )
 
-Will construct a new ZSprite-instance. x and y define the coordinates of the sprite while width and height describe the dimensions it occupies on the zCanvas. OptionalImage can be either an HTMLImageElement or a base64-encoded string of image data. All formats that are supported by HTML (i.e. .jpg, .gif, .png) are supported. Not passing an image will result in nothing being rendered on the zCanvas (unless you extend this zSprite with custom draw logic (see below) and use it to draw graphics instead of rendering an image). OptionalIsCollidable is a boolean value indicating whether this zSprite is elligible for collision checks (more on this later), this defaults to false.
+Will construct a new ZSprite-instance. _x_ and _y_ define the coordinates of the sprite while _width_ and _height_ describe the dimensions it occupies on the zCanvas. _optionalImage_ can be either an HTMLImageElement or a base64-encoded string of image data. All formats that are supported by HTML (i.e. .jpg, .gif, .png) are supported. Not passing an image will result in nothing being rendered on the zCanvas (unless you extend this zSprite with custom draw logic (see below) and use it to draw graphics instead of rendering an image). Option boolean value _optionalIsCollidable_ indicates whether this zSprite is elligible for collision checks (more on this later), this defaults to false. Optional boolean value _optionalMask_ can be set to true to use the pixel content of this zSprite as a mask (will affect the underlying zSprites). 
 
 ### "public" methods
 
@@ -143,9 +143,21 @@ Returns the height the zSprite occupies on the zCanvas.
 
 Returns an Object describing the bounding box the zSprite occupies on the zCanvas (contains properties "left" and "top" describing the x- and y-coordinate and properties "width" and "height" describing the width and height).
 
+    getInteractive()
+
+Returns a boolean indicating whether this zSprite is interactive (e.g. will respond to user interactions such as mouse / touch events).
+
+    setInteractive( value )
+
+Sets the interactive state of the zSprite to value. When true, this sprite can respond to user interactions such as mouse / touch events.
+
     update( timestamp )
 
 This is the method that is invoked by the zCanvas prior to calling the draw-method and can be used to update the state and properties of the zSprite for the next render cycle. The timestamp can be used for calculating properties that should change over time. Using this timestamp has the benefit that no expensive timeouts or intervallic methods have to be used and that your animations will be synced strictly to a clock, which is convenient when the application loses focus (for instance if the user switches tabs in the browser). A likely use case for this method is to update the location of a self-moving Object, or to check for collisions with other zSprites and update the state accordingly (more on collision detection [here](https://github.com/igorski/zCanvas/wiki/Collision-detection)).
+
+    updatePosition( aXPosition, aYPosition )
+
+Updates the position of this Sprite, where methods _setX()_ and _setY()_ operate directly on the Sprites coordinates, this method validates the requested coordinates against the defined constraints of this Sprite to ensure it remains within bounds.
 
     draw( canvasContext )
 
@@ -174,19 +186,31 @@ Updates / replaces the image contents of the zSprite. imageSource can be either 
 
     setParent( anotherZSprite )
 
-Sets a reference to the parent sprite in case this ZSprite is stacked onto the display list of another ZSprite. Should never be invoked manually but is invoked automatically during addChild / removeChild-operations.
+Sets a reference to the parent sprite in case this zSprite is stacked onto the display list of another zSprite. Should never be invoked manually but is invoked automatically during addChild / removeChild-operations.
 
     getParent()
 
-Retrieves the zSprite this sprite is stacked on to or the zCanvas if the sprite is a direct child of the zCanvas display list. 
+Retrieves the zSprite this sprite is stacked on to or the zCanvas if the sprite is a direct child of the zCanvas display list.
+
+    setCanvas( zCanvas )
+
+Stores a reference to the zCanvas that will be rendering this sprite (inside property _canvas_).
+
+    setParentConstraint( aLeft, aTop, aWidth, aHeight )
+
+A zSprite can be constrained in its movement (when dragging) to ensure it remains within desired boundaries. A parent constraint specifies the boundaries of this zSprites "container" which can be used when dragging this sprite within boundaries. this constraint will by default be equal to the zCanvas' dimensions (when _setCanvas()_ is invoked) but this method can be invoked to override it to a custom Rectangle where _aLeft_ and _aTop_ describe its x- and y-coordinates and _aWidth_ and _aHeight_ describe its dimensions.
+
+    getParentConstraint()
+
+Returns the constraint the zSprite is bound to. Returns an Object with properties _left_, _top_, _width_ and _height_.
 
     addChild( aChildSprite )
 
-This will append the given sprite  to the display list of this zSprite. As such, the visual representation of the given child sprite will be rendered onto the canvas.
+This will append the given sprite  to the display list of this zSprite. As such, the visual representation of the given child sprite will be rendered onto the canvas. This method returns the zSprite the given _aChildSprite_ is appended to for chaining purposes.
 
     removeChild( aChildSprite )
 
-Will remove the given sprite from the display list of the zSprite. If it was present.
+Will remove the given sprite from the display list of the zSprite (if it was present). This method returns the removed child.
 
     getChildAt( index )
 
@@ -194,7 +218,7 @@ Will retrieve a sprite from the display list at the given index number.
 
     removeChildAt( index )
 
-Will remove a sprite at the given index number from the display list.
+Will remove a sprite at the given index number from the display list. This method will returned the removed zSprite for chaining purposes.
 
     numChildren()
 
@@ -204,7 +228,7 @@ Will return the amount of children present on this zSprites display list.
 
 Will return a boolean indicating whether the given sprite is present on the zSprites display list.
 
-    dispose
+    dispose()
 
 Inherited from the zSprite' Disposable-prototype. Invoking this method will also invoke the disposal of all added children. For custom cleanups the "protected" _disposeInternal_-method should be overridden (for instance if your zSprites references other objects who would otherwise remain in memory, i.e. with listeners).
 
@@ -245,3 +269,15 @@ boolean indicating whether this zSprite is currently being dragged.
     canvas
 
 A reference to the zCanvas. If the zSprite is not present on a display list (either of the zCanvas or on another zSprite that is present on the zCanvas) this will be null.
+
+### "protected methods"
+
+These should be used internally:
+
+    createImageFromSource( base64source )
+
+This method will creates a drawable image from the supplied (string) base64 image source. Uses an internal loader to overcome invalid Canvas drawing states.
+
+    drawOutline( canvasContext )
+
+Can be used for debugging purposes. This draws an outline (representing the sprites bounding box) onto the given _canvasContext_ (is the 2d context of a HTMLCanvasElement).
