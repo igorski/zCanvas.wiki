@@ -8,78 +8,80 @@ For additional interactions (for instance checking for collisions between object
 
 ## zCanvas
 
-### "public" methods
+### constructor
 
-constructor: **zCanvas**( width, height, optionalAnimateable, optionalFrameRate )
+    zCanvas( width, height, optionalAnimateable, optionalFrameRate )
 
 Constructs a new zCanvas-instance. width and height define the dimensions as numbers. optionalAnimateable is an optional boolean value (which defaults to false) that indicates whether the canvas will redraw its contents constantly (when true) or require the user to invoke a render manually. When creating visual content within the context of a render/game loop you'd likely want this to be true. optionalFrameRate defines the frame rate of the canvas, this will default to 60 and is only applicable if the canvas is animateable.
 
-**insertInPage( container )**
+### "public" methods
+
+    insertInPage( container )
 
 Will add the zCanvas into the HTML page by appending its canvas-element into the supplied container (which is a DOM node / HTML Element). This will make the canvas actually visible on-screen ;-)
 
-**getElement()**
+    getElement()
 
 Will return the <canvas>-element which will render the contents of the zCanvas in the DOM. This element is created upon construction of a new zCanvas and can be appended to your page by using 
 _node.appendChild( zCanvasInstance.getElement() );_ where node is a HTMLElement.
 
-**addChild**( aChildSprite )
+    addChild( aChildSprite )
 
 This will append the given sprite (an instance of _zSprite_) to the display list of the zCanvas. As such, the visual representation of the sprite will be rendered onto the canvas.
 
-**removeChild**( aChildSprite )
+    removeChild( aChildSprite )
 
 Will remove the given sprite from the display list of the zCanvas. If it was present.
 
-**getChildAt**( index )
+    getChildAt( index )
 
 Will retrieve a sprite from the display list at the given index number.
 
-**removeChildAt**( index )
+    removeChildAt( index )
 
 Will remove a sprite at the given index number from the display list.
 
-**getChildrenUnderPoint**( x, y, width, height, optionalOnlyCollidables )
+    getChildrenUnderPoint( x, y, width, height, optionalOnlyCollidables )
 
 Will return an array of zSprite-Objects that are present at the given coordinate and rectangle. This can be used in conjunction with the zSprite _collideWith_-method for fast collision detection. x, y, width and height values are all numbers and relative to the zCanvas pane. optionalOnlyCollidables is an optional boolean (defaults to false). When only collidables are requested, the result will only contain the zSprites that are registered to be collidable (this will prevent background images from appearing in the result). 
 
-**numChildren()**
+    numChildren()
 
 Will return the amount of children present on the zCanvas display list. Note this will NOT return the amount of children present within the zSprites' individual display lists.
 
-**contains**( aChildSprite )
+    contains( aChildSprite )
 
 Will return a boolean indicating whether the given sprite is present on the zCanvas' display list.
 
-**getFrameRate()**
+    getFrameRate()
 
 Will return the frame rate of the zCanvas.
 
-**getRenderInterval()**
+    getRenderInterval()
 
 Will return the time (in milliseconds) between each frame at the current zCanvas framerate. This can be queried by zSprites in case they require perfectly timed behaviour (NEVER use setTimeout or setInterval as the zCanvas' render loop is strictly timed and the only indiciation your need for calculating elapsed time!).
 
-**getWidth()**
+    getWidth()
 
 Retrieves the width of the canvas
 
-**getHeight()**
+    getHeight()
 
 Retrieves the height of the canvas
 
-**setDimensions**( width, height )
+    setDimensions( width, height )
 
 Updates the dimensions of the canvas to match the given width and height.
 
-**isAnimateable()**
+    isAnimateable()
 
 Returns whether the zCanvas has been instantiated to be animateable (when false, the zCanvas will require manual rendering when changing its visual contents).
 
-**update()**
+    update()
 
 Updates the visual contents of the zCanvas. Use only when the zCanvas isn't animateable (the contents of the canvas will be continually updated by the running render loop).
 
-**checkCollision**( aSprite, optRedValue, optGreenValue, optBlueValue, optAlphaValue, optX, optY, optWidth, optHeight )
+    checkCollision( aSprite, optRedValue, optGreenValue, optBlueValue, optAlphaValue, optX, optY, optWidth, optHeight )
 
 Pixel perfect collision detection that functions by walking the image contents. Have your zSprites query this method in case your application requires high precision for collision detection. This works by evaluating pixel colors, as such you must be sure the only time these colors occur onscreen, is to draw the sprite you want to test for (i.e. make sure only walls and floors are pure green, and only bullets are pure red, for instance).
 
@@ -87,63 +89,65 @@ aSprite is the sprite you want to test collisions for. optRedValue, optGreenValu
 
 This method will return one of four possible numbers. 0 indicates no collision occurred, 1 will indicate a horizontal collision, 2 will indicate a vertical collision while 3 will indicate a collision was detected on both the horizontal and vertical axis.
 
-**dispose()**
+    dispose()
 
 Inherited from the zCanvas' Disposable-prototype. Invoking this method will clean up all listeners attached to the canvas and in turn invoke the disposal of all added children.
 
 ## zSprite
 
-### "public" methods
+### constructor
 
-constructor: **zSprite**( x, y, width, height, optionalImage, optionalIsCollidable )
+    zSprite( x, y, width, height, optionalImage, optionalIsCollidable )
 
 Will construct a new ZSprite-instance. x and y define the coordinates of the sprite while width and height describe the dimensions it occupies on the zCanvas. OptionalImage can be either an HTMLImageElement or a base64-encoded string of image data. All formats that are supported by HTML (i.e. .jpg, .gif, .png) are supported. Not passing an image will result in nothing being rendered on the zCanvas (unless you extend this zSprite with custom draw logic (see below) and use it to draw graphics instead of rendering an image). OptionalIsCollidable is a boolean value indicating whether this zSprite is elligible for collision checks (more on this later), this defaults to false.
 
-**setDraggable**( value, optionalKeepInBounds )
+### "public" methods
+
+    setDraggable( value, optionalKeepInBounds )
 
 Toggle the draggable mode of this sprite. If boolean value is true, this sprite receives to mouse / touch events and can be dragged as long as the mouse / touch pointer is held down. optionalKeepInBounds is another boolean indicating whether this zSprite must remain within the bounds of either the zCanvas or the manually set constraint (more on the constraint later), this prevents the zSprite from being moved off-screen.
 
-**getX()**
+    getX()
 
 Returns the x-coordinate (number) of the zSprite.
 
-**setX( value )**
+    setX( value )
 
 Sets the x-coordinate (number) of the zSprite.
 
-**getY()**
+    getY()
 
 Returns the y-coordinate (number) of the zSprite.
 
-**setY( value )**
+    setY( value )
 
 Sets the y-coordinate (number) of the zSprite.
 
-**getWidth()**
+    getWidth()
 
 Returns the width the zSprite occupies on the zCanvas.
 
-**getHeight()**
+    getHeight()
 
 Returns the height the zSprite occupies on the zCanvas.
 
-**getBounds()**
+    getBounds()
 
 Returns an Object describing the bounding box the zSprite occupies on the zCanvas (contains properties "left" and "top" describing the x- and y-coordinate and properties "width" and "height" describing the width and height).
 
-**update**( timestamp )
+    update( timestamp )
 
 This is the method that is invoked by the zCanvas prior to calling the draw-method and can be used to update the state and properties of the zSprite for the next render cycle. The timestamp can be used for calculating properties that should change over time. Using this timestamp has the benefit that no expensive timeouts or intervallic methods have to be used and that your animations will be synced strictly to a clock, which is convenient when the application loses focus (for instance if the user switches tabs in the browser). A likely use case for this method is to update the location of a self-moving Object, or to check for collisions with other zSprites and update the state accordingly (more on collision detection [here](https://github.com/igorski/zCanvas/wiki/Collision-detection)).
 
-**draw**( canvasContext )
+    draw( canvasContext )
 
 This is the method that will actually render the zSprite onto the zCanvas so we can actually see it on screen. This method shouldn't be invoked manually as it is invoked by the zCanvas' render cycle. The canvasContext is a reference to the 2D context of the zCanvas on which we can render the visual representation of the zSprite.
 
-**collidesWith**( anotherZSprite )
+    collidesWith( anotherZSprite )
 
 Queries whether the given other zSprite collides with this zSprite-instance, returns a boolean true/false value. This collision checks whether the bounding box of the given sprite overlaps the bounding box of this sprite. If one of either sprites has large transparent areas and you require maximum accuracy, it might be recommend to check collision at [the pixel level](https://github.com/igorski/zCanvas/wiki/Collision-detection).
 
-**collidesWithEdge**( anotherZSprite, edge )
+    collidesWithEdge( anotherZSprite, edge )
 
 A fast query to check whether the given other zSprite collides with an edge of this zSprite-instance. Returns boolean true/false. Edge is a number with one of four possible values:
 
@@ -156,43 +160,43 @@ which are relative to the edge of the current zSprite instance. A use case for t
 
 NOTE : this method is designed to work with the "getChildrenUnderPoint"-method of the zCanvas, providing it with anotherZSprite that is outside of this range will lead to unexpected, inaccurate results.
 
-**updateImage**( imageSource, optionalNewWidth, optionalNewHeight )
+    updateImage( imageSource, optionalNewWidth, optionalNewHeight )
 
 Updates / replaces the image contents of the zSprite. imageSource can be either an HTMLImageElement or a base64-encoded string of image data. optionalNewWidth and optionalNewHeight can be given in case the dimensions of the zSprite are to be altered to match the new image source.
 
-**setParent( anotherZSprite )**
+    setParent( anotherZSprite )
 
 Sets a reference to the parent sprite in case this ZSprite is stacked onto the display list of another ZSprite. Should never be invoked manually but is invoked automatically during addChild / removeChild-operations.
 
-**getParent()**
+    getParent()
 
 Retrieves the zSprite this sprite is stacked on to or the zCanvas if the sprite is a direct child of the zCanvas display list. 
 
-**addChild**( aChildSprite )
+    addChild( aChildSprite )
 
 This will append the given sprite  to the display list of this zSprite. As such, the visual representation of the given child sprite will be rendered onto the canvas.
 
-**removeChild**( aChildSprite )
+    removeChild( aChildSprite )
 
 Will remove the given sprite from the display list of the zSprite. If it was present.
 
-**getChildAt**( index )
+    getChildAt( index )
 
 Will retrieve a sprite from the display list at the given index number.
 
-**removeChildAt**( index )
+    removeChildAt( index )
 
 Will remove a sprite at the given index number from the display list.
 
-**numChildren**
+    numChildren()
 
 Will return the amount of children present on this zSprites display list.
 
-**contains**( aChildSprite )
+    contains( aChildSprite )
 
 Will return a boolean indicating whether the given sprite is present on the zSprites display list.
 
-**dispose**
+    dispose
 
 Inherited from the zSprite' Disposable-prototype. Invoking this method will also invoke the disposal of all added children. For custom cleanups the "protected" _disposeInternal_-method should be overridden (for instance if your zSprites references other objects who would otherwise remain in memory, i.e. with listeners).
 
@@ -200,36 +204,36 @@ Inherited from the zSprite' Disposable-prototype. Invoking this method will also
 
 These are invoked by the zCanvas when applicable (for instance "handleMove" is invoked when the draggable state of the zSprite is set to true). As such you don't have to add custom event listeners to a zSprite, but can override these methods in your zSprite instances / deriving classes.
 
-**handlePress( x, y )**
+    handlePress( x, y )
 
 Invoked when the user clicks / touches this sprite. This should be seen as a "down" handler. x and y describe the coordinates of the pointer during the interaction.
 
-**handleRelease()**
+    handleRelease()
 
 Invoked when the user releases the click / touch of this sprite.
 
-**handleClick()**
+    handleClick()
 
 Invoked when the user clicks / taps this sprite. This indicates press and release have followed eachother within a 250 ms window.
 
-**handleMove( x, y )**
+    handleMove( x, y )
 
 Invoked when the user moves the mouse / touch pointer when the pointer is held down (i.e. "handleRelease" hasn't fired) and the sprite is draggable. x and y correspond the coordinates of the pointer. When bounds or constraints have been imposed the default behaviour of this method will ensure the sprite remains within the visible area of the zCanvas. You're likely not going to override this unless you really know what it is you want to achieve ;)
 
-**handleInteraction( x, y, event )**
+    handleInteraction( x, y, event )
 
 Invoked by the zCanvas whenever the user interacts with the canvas, this method basically performs internal checks to see whether the user interaction applies to this zSprite (for instance : to start dragging). This method is only to be overridden when you need very custom behaviour in your zSprite. In most cases, it will suffice to override the above handlers instead.
 
 ### "public" properties
 
-**collidable**
+    collidable
 
 boolean indicating whether this zSprite can collide (will be queried by collision detection routines).
 
-**isDragging**
+    isDragging
 
 boolean indicating whether this zSprite is currently being dragged.
 
-**canvas**
+    canvas
 
 A reference to the zCanvas. If the zSprite is not present on a display list (either of the zCanvas or on another zSprite that is present on the zCanvas) this will be null.
