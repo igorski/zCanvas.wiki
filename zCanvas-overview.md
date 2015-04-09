@@ -27,11 +27,11 @@ _node.appendChild( zCanvasInstance.getElement() );_ where node is a HTMLElement.
 
     addChild( aChildSprite )
 
-This will append the given sprite (an instance of _zSprite_) to the display list of the zCanvas. As such, the visual representation of the sprite will be rendered onto the canvas.
+This will append the given sprite (an instance of _zSprite_) to the display list of the zCanvas. As such, the visual representation of the sprite will be rendered onto the canvas. This function returns the reference to the zCanvas the child is added to. As such you can chain operations.
 
     removeChild( aChildSprite )
 
-Will remove the given sprite from the display list of the zCanvas. If it was present.
+Will remove the given sprite from the display list of the zCanvas (if it was present). Given zSprite _aChildSprite_ is returned.
 
     getChildAt( index )
 
@@ -40,6 +40,10 @@ Will retrieve a sprite from the display list at the given index number.
     removeChildAt( index )
 
 Will remove a sprite at the given index number from the display list.
+
+    invalidate()
+
+If the zCanvas isn't animatable (and as such doesn't render upon each _requestAnimationFrame_) this method should be invoked whenever the state of the zCanvas has changed (e.g. _when the visual contents should change_). This method will invoke a new render request (see _update()_-method).
 
     getChildrenUnderPoint( x, y, width, height, optionalOnlyCollidables )
 
@@ -61,6 +65,10 @@ Will return the frame rate of the zCanvas.
 
 Will return the time (in milliseconds) between each frame at the current zCanvas framerate. This can be queried by zSprites in case they require perfectly timed behaviour (NEVER use setTimeout or setInterval as the zCanvas' render loop is strictly timed and the only indiciation your need for calculating elapsed time!).
 
+    setSmoothing( value )
+
+Toggle the smoothing of the Canvas' contents. For pixel art-type graphics, setting the smoothing to false will yield crisper results. Setting it to true will result in the Canvas contents be anti-aliased (better for photographic content). By default smoothing is enabled.
+
     getWidth()
 
 Retrieves the width of the canvas
@@ -79,7 +87,7 @@ Returns whether the zCanvas has been instantiated to be animateable (when false,
 
     update()
 
-Updates the visual contents of the zCanvas. Use only when the zCanvas isn't animateable (the contents of the canvas will be continually updated by the running render loop).
+Updates the visual contents of the zCanvas. Use only when the zCanvas isn't animateable (the contents of the canvas will be continually updated by the running render loop). This method is proxied and will wait for the next _requestAnimationFrame_ before updating. As such repeated invocations of this method (or _invalidate()_) will only execute the resulting render once (when the animation frame callback fires) and not repeatedly for each invocation.
 
     checkCollision( aSprite, optRedValue, optGreenValue, optBlueValue, optAlphaValue, optX, optY, optWidth, optHeight )
 
