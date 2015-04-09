@@ -266,9 +266,18 @@ boolean indicating whether this zSprite can collide (will be queried by collisio
 
 boolean indicating whether this zSprite is currently being dragged.
 
+    hover
+
+boolean indicating whether the user is currently hovering over this Sprite, note this DOES NOT mean the user is dragging (see protected property _dragging_) this value will ALWAYS be false if the zSprite is not interactive (or when using the library on a touchscreen).
+
     canvas
 
 A reference to the zCanvas. If the zSprite is not present on a display list (either of the zCanvas or on another zSprite that is present on the zCanvas) this will be null.
+
+    last
+    next
+
+Are references to other zSprites present on this Sprites _canvas_. These are appended automatically when using the _addChild()_ and _removeChild()_-methods and function as a linked list for extra speed during rendering.
 
 ### "protected methods"
 
