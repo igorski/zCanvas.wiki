@@ -6,7 +6,7 @@ Let's assume that we have a platform-style game with gravity (i.e. our character
 
 Instead of querying EVERY game object present in the current scene, it makes more sense to check against the objects that are actually in the vicinity of the character. It is illogical to check whether the character collides with an object that is on the other side of the screen. As such, the zCanvas has a convenience method that will fetch an Array of all sprites that are present at a certain point:
 
-**getChildrenUnderPoint**( x, y, width, height, optionalOnlyCollidables )
+    getChildrenUnderPoint( x, y, width, height, optionalOnlyCollidables )
 
 By invoking this method with the characters current coordinates and dimensions (AND by passing 'true' for the onlyCollidables argument) we'll receive an Array that will contain only zSprites that occupy the canvas at the given area, and thus are elligible for collisions with the character. By passing 'true' for the onlyCollidables argument we're also sure that we only get a list of zSprites that are actually collidable (for instance : the background might be a sprite but has no impact on any other object, so we can omit checking its boundaries).
 
@@ -18,11 +18,11 @@ First up, this isn't the most accurate of detections. However, it is VERY cheap 
 
 zSprites have the following two methods for detection collision using bounding boxes :
 
-**collidesWith**( anotherZSprite )
+    collidesWith( anotherZSprite )
 
 This will return a boolean value indicating whether the current sprite collides with the given _anotherZSprite_.
 
-**collidesWithEdge**( anotherZSprite, edge )
+    collidesWithEdge( anotherZSprite, edge )
 
 A fast query to check whether the given other zSprite collides with an edge of this zSprite-instance. Returns boolean true/false. Edge is a number with one of four possible values:
 
@@ -41,7 +41,7 @@ NOTE : this method is designed to work _solely_ with the "getChildrenUnderPoint"
 
 For performing this detection, the zCanvas has the following method:
 
-**checkCollision**( aSprite, optRedValue, optGreenValue, optBlueValue, optAlphaValue, optX, optY, optWidth, optHeight )
+    checkCollision( aSprite, optRedValue, optGreenValue, optBlueValue, optAlphaValue, optX, optY, optWidth, optHeight )
 
 aSprite is the sprite you want to test collisions for (in our example, the player character). optRedValue, optGreenValue, optBlueValue and optAlphaValue are all optional numerical values in the RGBA spectrum (values between 0 - 255). When not requiring the test of certain colors, these values can be nulled. (i.e. if you only want to check for R value 255 at an alpha value of 255, you can null aGreenValue and aBlueValue to speed up the algorithm). optX and optY are optional coordinates (relative to the canvas) where the check should occur, this defaults to the current x- and y-coordinate of the given sprite. optWidth and optHeight will define the rectangle size of the pixel area, these will default to 1 (essentially resulting in checking one pixel to the left and right and above and below the given sprite). You can increase the optWidth and optHeight values to make the collision threshold less strict.
 
