@@ -45,6 +45,10 @@ Will remove a sprite at the given index number from the display list.
 
 If the zCanvas isn't animatable (and as such doesn't render upon each _requestAnimationFrame_) this method should be invoked whenever the state of the zCanvas has changed (e.g. _when the visual contents should change_). This method will invoke a new render request (see _update()_-method).
 
+    getChildren()
+
+Will return an array of zSprite-Object that are present at the lowest level of the zCanvas' display list.
+
     getChildrenUnderPoint( x, y, width, height, optionalOnlyCollidables )
 
 Will return an array of zSprite-Objects that are present at the given coordinate and rectangle. This can be used in conjunction with the zSprite _collideWith_-method for fast collision detection. x, y, width and height values are all numbers and relative to the zCanvas pane. optionalOnlyCollidables is an optional boolean (defaults to false). When only collidables are requested, the result will only contain the zSprites that are registered to be collidable (this will prevent background images from appearing in the result). 
@@ -290,3 +294,32 @@ This method will creates a drawable image from the supplied (string) base64 imag
     drawOutline( canvasContext )
 
 Can be used for debugging purposes. This draws an outline (representing the sprites bounding box) onto the given _canvasContext_ (is the 2d context of a HTMLCanvasElement).
+
+## Creating zCanvas / zSprite extensions
+
+Both zCanvas and zSprite comes with an "extend()"-method that allows you to instantly inherit the zCanvas/zSprite prototype into your own custom functions.
+
+Example:
+
+    var spriteInheritingFunction = function() {};
+    zSprite.extend( spriteInheritingFunction );
+
+    new spriteInheritingFunction() instanceof zSprite; // === true
+
+In case you wish to override the existing methods, but also wish to call the original implementation, you can use the "super()"-method available to all extensions. The method signature is like so:
+
+    super( instanceRef, functionName, var_args... )
+
+Where _instanceRef_ is the reference to the zSprite instance calling the function (is likely to be "_this_" in most cases). _fuctionName_ describes the name of the function to call (or empty to call the constructor). _var_args_ is an optional list of comma separated values that are supplied as the arguments to the _functionName_ that is being called.
+
+Example:
+
+    spriteInheritingFunction.prototype.setX = function( value )
+    {
+        // something silly, but unique to the "spriteInheritingFunction"
+        var delta = this.getX() - value;
+        this.setY( this.getY() + delta );
+
+        // call the original "setX"-method of the zSprite prototype
+        this.super( this, "setX", value );
+    }
