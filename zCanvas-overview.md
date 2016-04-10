@@ -20,6 +20,10 @@ Constructs a new zCanvas-instance. width and height define the dimensions as num
 
 Will add the zCanvas into the HTML page by appending its canvas-element into the supplied container (which is a DOM node / HTML Element). This will make the canvas actually visible on-screen ;-)
 
+    preventEventBubbling( value )
+
+Where _value_ is a boolean stating whether or not all DOM interaction events that have been captured by the zCanvas should prevent their default behaviour and stop their propagation (this is false upon construction).
+
     getElement()
 
 Will return the <canvas>-element which will render the contents of the zCanvas in the DOM. This element is created upon construction of a new zCanvas and can be appended to your page by using 
