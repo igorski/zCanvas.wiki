@@ -248,9 +248,9 @@ These are invoked by the zCanvas when applicable (for instance "handleMove" is i
 
 Invoked when the user clicks / touches this sprite. This should be seen as a "down" handler. x and y describe the coordinates of the pointer during the interaction.
 
-    handleRelease()
+    handleRelease( x, y )
 
-Invoked when the user releases the click / touch of this sprite.
+Invoked when the user releases the click / touch of this sprite. This should be seen as a "up" handler. x and y describe the coordinates of the pointer during the interaction.
 
     handleClick()
 
