@@ -312,18 +312,24 @@ Example:
 
 In case you wish to override the existing methods, but also wish to call the original implementation, you can use the "super()"-method available to all extensions. The method signature is like so:
 
-    super( instanceRef, functionName, var_args... )
+    InheritingPrototypeName.super( instanceRef, functionName, var_args... )
 
-Where _instanceRef_ is the reference to the zSprite instance calling the function (is likely to be "_this_" in most cases). _fuctionName_ describes the name of the function to call (or empty to call the constructor). _var_args_ is an optional list of comma separated values that are supplied as the arguments to the _functionName_ that is being called.
+Where _instanceRef_ is the reference to the zSprite instance calling the function (is likely to be "_this_" in most cases). _fuctionName_ describes the name of the function to call (use "constructor" to call the prototype constructor). _var_args_ is an optional list of comma separated values that are supplied as the arguments to the _functionName_ that is being called.
 
-Example:
+Inheritance example:
 
-    spriteInheritingFunction.prototype.setX = function( value )
-    {
+    function spriteInheritingFunction( x, y, w, h ) {
+        spriteInheritingFunction.super( this, "constructor", x, y, w, h );
+    }
+    zSprite.extend( spriteInheritingFunction );
+
+Inheritance example for overriding superclass methods:
+
+    spriteInheritingFunction.prototype.setX = function( value ) {
         // something silly, but unique to the "spriteInheritingFunction"
         var delta = this.getX() - value;
         this.setY( this.getY() + delta );
 
         // call the original "setX"-method of the zSprite prototype
-        this.super( this, "setX", value );
+        spriteInheritingFunction.super( this, "setX", value );
     }
