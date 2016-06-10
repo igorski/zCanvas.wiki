@@ -314,22 +314,23 @@ In case you wish to override the existing methods, but also wish to call the ori
 
     InheritingPrototypeName.super( instanceRef, functionName, var_args... )
 
-Where _instanceRef_ is the reference to the zSprite instance calling the function (is likely to be "_this_" in most cases). _fuctionName_ describes the name of the function to call (use "constructor" to call the prototype constructor). _var_args_ is an optional list of comma separated values that are supplied as the arguments to the _functionName_ that is being called.
+Where _instanceRef_ is the reference to the zSprite/zCanvas instance calling the function (is likely to be "_this_" in most cases). _fuctionName_ describes the name of the function to call (use "constructor" to call the prototype constructor). _var_args_ is an optional list of comma separated values that are supplied as the arguments to the _functionName_ that is being called.
 
-Inheritance example:
+Example calling parent constructor:
 
     function spriteInheritingFunction( x, y, w, h ) {
+        // calls zSprite's constructor and applies it onto spriteInheritingFunction-instance
         spriteInheritingFunction.super( this, "constructor", x, y, w, h );
     }
     zSprite.extend( spriteInheritingFunction );
 
-Inheritance example for overriding superclass methods:
+Example calling overridden superclass methods:
 
     spriteInheritingFunction.prototype.setX = function( value ) {
         // something silly, but unique to the "spriteInheritingFunction"
         var delta = this.getX() - value;
         this.setY( this.getY() + delta );
 
-        // call the original "setX"-method of the zSprite prototype
+        // calls the original "setX"-method of the zSprite prototype
         spriteInheritingFunction.super( this, "setX", value );
     }
