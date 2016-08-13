@@ -89,6 +89,10 @@ Retrieves the height of the canvas
 
 Updates the dimensions of the canvas to match the given width and height.
 
+    setBackgroundColor( value )
+
+Sets a background color for the zCanvas. Given value (string) can be either hexadecimal (e.g. _#FF0000_) or RGBA (e.g. _rgba(255,0,0,1)_). By default zCanvas is constructed with a transparent background.
+
     isAnimateable()
 
 Returns whether the zCanvas has been instantiated to be animateable (when false, the zCanvas will require manual rendering when changing its visual contents).
