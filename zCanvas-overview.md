@@ -143,9 +143,17 @@ Sets the y-coordinate (number) of the zSprite.
 
 Returns the width the zSprite occupies on the zCanvas.
 
+    setWidth( value )
+
+Sets the width (number) of the zSprite. This will also adjust the existing x coordinate to keep the sprites center relative to the old width.
+
     getHeight()
 
 Returns the height the zSprite occupies on the zCanvas.
+
+    setHeight( value )
+
+Sets the height (number) of the zSprite. This will also adjust the existing y coordinate to keep the sprites center relative to the old height.
 
     getBounds()
 
