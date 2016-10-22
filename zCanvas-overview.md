@@ -10,9 +10,9 @@ For additional interactions (for instance checking for collisions between object
 
 ### constructor
 
-    zCanvas( width, height, optionalAnimateable, optionalFrameRate )
+    zCanvas( width, height, optionalAnimatable, optionalFrameRate )
 
-Constructs a new zCanvas-instance. width and height define the dimensions as numbers. optionalAnimateable is an optional boolean value (which defaults to false) that indicates whether the canvas will redraw its contents constantly (when true) or require the user to invoke a render manually. When creating visual content within the context of a render/game loop you'd likely want this to be true. optionalFrameRate defines the frame rate of the canvas, this will default to 60 and is only applicable if the canvas is animateable.
+Constructs a new zCanvas-instance. _width_ and _height_ define the dimensions as numbers. _optionalAnimatable_ is an optional boolean value (which defaults to false) that indicates whether the canvas will redraw its contents constantly (when true) or require the user to invoke a render manually. When creating visual content within the context of a render/game loop you'd likely want this to be true. _optionalFrameRate_ defines the frame rate of the canvas, this will default to 60 and is only applicable if the canvas is animateable.
 
 ### "public" methods
 
@@ -47,7 +47,7 @@ Will remove a sprite at the given index number from the display list.
 
     invalidate()
 
-If the zCanvas isn't animatable (and as such doesn't render upon each _requestAnimationFrame_) this method should be invoked whenever the state of the zCanvas has changed (e.g. _when the visual contents should change_). This method will invoke a new render request (see _update()_-method).
+If the zCanvas isn't animatable (and as such doesn't render upon each _requestAnimationFrame_) this method should be invoked whenever the state of the zCanvas has changed (e.g. _when the visual contents should change_). This method will invoke a new render request which updates the visual contents of the zCanvas. This method is proxied and will wait for the next _requestAnimationFrame_ before updating, as such repeated invocations of this method will only execute the resulting render once (when the animation frame callback fires) and not repeatedly for each invocation.
 
     getChildren()
 
@@ -93,13 +93,13 @@ Updates the dimensions of the canvas to match the given width and height.
 
 Sets a background color for the zCanvas. Given value (string) can be either hexadecimal (e.g. _#FF0000_) or RGBA (e.g. _rgba(255,0,0,1)_). By default zCanvas is constructed with a transparent background.
 
-    isAnimateable()
+    isAnimatable()
 
-Returns whether the zCanvas has been instantiated to be animateable (when false, the zCanvas will require manual rendering when changing its visual contents).
+Returns whether the zCanvas is animatable (when false, the zCanvas will require manual rendering when changing its visual contents by invoking the _invalidate()_-method directly or via addition/removal of children in the display list).
 
-    update()
+    setAnimatable( value )
 
-Updates the visual contents of the zCanvas. Use only when the zCanvas isn't animateable (the contents of the canvas will be continually updated by the running render loop). This method is proxied and will wait for the next _requestAnimationFrame_ before updating. As such repeated invocations of this method (or _invalidate()_) will only execute the resulting render once (when the animation frame callback fires) and not repeatedly for each invocation.
+Sets the animatable state to boolean _value_. When true, the zCanvas will now render on each animationFrame. When false, only when _invalidate()_ is invoker either directly or via addition/removal of children in the display list).
 
     checkCollision( aSprite, optRedValue, optGreenValue, optBlueValue, optAlphaValue, optX, optY, optWidth, optHeight )
 
