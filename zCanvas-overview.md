@@ -359,3 +359,5 @@ The _extend_-method is also available in the extended zSprite prototypes, the fo
     }
     childSprite.extend( anotherChildSprite );
 
+    anotherChildSprite instanceof zSprite; // true
+    anotherChildSprite instanceof childSprite; // true
