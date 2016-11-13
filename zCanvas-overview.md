@@ -346,3 +346,16 @@ Example calling overridden superclass methods:
         // calls the original "setX"-method of the zSprite prototype
         spriteInheritingFunction.super( this, "setX", value );
     }
+
+The _extend_-method is also available in the extended zSprite prototypes, the following code as such works:
+
+    function childSprite( x, y, w, h ) {
+        childSprite.super( this, "constructor", x, y, w, h );
+    }
+    zSprite.extend( childSprite );
+
+    function anotherChildSprite( x, y, w, h ) {
+        childSprite.super( this, "constructor", x, y, w, h );
+    }
+    childSprite.extend( anotherChildSprite );
+
