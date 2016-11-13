@@ -10,9 +10,9 @@ For additional interactions (for instance checking for collisions between object
 
 ### constructor
 
-    zCanvas( width, height, optionalAnimatable, optionalFrameRate )
+    zCanvas( width, height, optionalAnimatable, optionalFrameRate, optionalUpdateHandler )
 
-Constructs a new zCanvas-instance. _width_ and _height_ define the dimensions as numbers. _optionalAnimatable_ is an optional boolean value (which defaults to false) that indicates whether the canvas will redraw its contents constantly (when true) or require the user to invoke a render manually. When creating visual content within the context of a render/game loop you'd likely want this to be true. _optionalFrameRate_ defines the frame rate of the canvas, this will default to 60 and is only applicable if the canvas is animateable.
+Constructs a new zCanvas-instance. _width_ and _height_ define the dimensions as numbers. _optionalAnimatable_ is an optional boolean value (which defaults to false) that indicates whether the canvas will redraw its contents constantly (when true) or require the user to invoke a render manually. When creating visual content within the context of a render/game loop you'd likely want this to be true. _optionalFrameRate_ defines the frame rate of the canvas, this will default to 60 and is only applicable if the canvas is animateable. _optionalUpdateHandler_ is an optional function that will be called prior to rendering all zSprites. This function can be used to synchronize a zSprite with its model, for instance in a game loop. See _zSprite.update()_.
 
 ### "public" methods
 
@@ -174,6 +174,8 @@ Sets the interactive state of the zSprite to value. When true, this sprite can r
     update( timestamp )
 
 This is the method that is invoked by the zCanvas prior to calling the draw-method and can be used to update the state and properties of the zSprite for the next render cycle. The timestamp can be used for calculating properties that should change over time. Using this timestamp has the benefit that no expensive timeouts or intervallic methods have to be used and that your animations will be synced strictly to a clock, which is convenient when the application loses focus (for instance if the user switches tabs in the browser). A likely use case for this method is to update the location of a self-moving Object, or to check for collisions with other zSprites and update the state accordingly (more on collision detection [here](https://github.com/igorski/zCanvas/wiki/Collision-detection)).
+
+(!) This method will NOT be invoked if zCanvas has been constructed with a custom update handler specified.
 
     updatePosition( aXPosition, aYPosition )
 
