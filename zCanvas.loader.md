@@ -1,12 +1,8 @@
-# Loader
+# zCanvas.loader
 
-Loader is a helper Object that provides convenience methods to load Images and provide a callback mechanism when they are rendered to be rendered as Sprites.
+zCanvas.loader is a helper Object that provides convenience methods to load Images with a callback mechanism ensuring the loaded content is ready to be rendered in/as a sprite.
 
 ## Using loader
-
-Loader is available in the zCanvas namespace under the "loader"-property, e.g.:
-
-    const Loader = zCanvas.loader;
 
 Loader is an Object with the following methods:
 
