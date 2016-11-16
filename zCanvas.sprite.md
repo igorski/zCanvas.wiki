@@ -199,7 +199,7 @@ Invoked when the user moves the mouse / touch pointer when the pointer is held d
 
 Invoked by _zCanvas.canvas_ whenever the user interacts with the canvas, this method basically performs internal checks to see whether the user interaction applies to this sprite (for instance : to start dragging). This method is only to be overridden when you need very custom behaviour in your sprite. In most cases, it will suffice to override the above handlers instead.
 
-### "public" properties
+### public properties
 
     collidable
 
@@ -241,54 +241,3 @@ If the sprite has a spritesheet, this is invoked by the _update()_-method prior 
     drawOutline( canvasContext )
 
 Can be used for debugging purposes. This draws an outline (representing the sprites bounding box) onto the given _canvasContext_ (is the 2d context of a HTMLCanvasElement).
-
-## Creating zCanvas / zSprite extensions
-
-Both zCanvas and zSprite comes with an "extend()"-method that allows you to instantly inherit the zCanvas/zSprite prototype into your own custom functions.
-
-Example:
-
-    var spriteInheritingFunction = function() {};
-    zSprite.extend( spriteInheritingFunction );
-
-    new spriteInheritingFunction() instanceof zSprite; // === true
-
-In case you wish to override the existing methods, but also wish to call the original implementation, you can use the "super()"-method available to all extensions. The method signature is like so:
-
-    InheritingPrototypeName.super( instanceRef, functionName, var_args... )
-
-Where _instanceRef_ is the reference to the zSprite/zCanvas instance calling the function (is likely to be "_this_" in most cases). _fuctionName_ describes the name of the function to call (use "constructor" to call the prototype constructor). _var_args_ is an optional list of comma separated values that are supplied as the arguments to the _functionName_ that is being called.
-
-Example calling parent constructor:
-
-    function spriteInheritingFunction( x, y, w, h ) {
-        // calls zSprite's constructor and applies it onto spriteInheritingFunction-instance
-        spriteInheritingFunction.super( this, "constructor", x, y, w, h );
-    }
-    zSprite.extend( spriteInheritingFunction );
-
-Example calling overridden superclass methods:
-
-    spriteInheritingFunction.prototype.setX = function( value ) {
-        // something silly, but unique to the "spriteInheritingFunction"
-        var delta = this.getX() - value;
-        this.setY( this.getY() + delta );
-
-        // calls the original "setX"-method of the zSprite prototype
-        spriteInheritingFunction.super( this, "setX", value );
-    }
-
-The _extend_-method is also available in the extended zSprite prototypes, the following code as such works:
-
-    function childSprite( x, y, w, h ) {
-        childSprite.super( this, "constructor", x, y, w, h );
-    }
-    zSprite.extend( childSprite );
-
-    function anotherChildSprite( x, y, w, h ) {
-        childSprite.super( this, "constructor", x, y, w, h );
-    }
-    childSprite.extend( anotherChildSprite );
-
-    anotherChildSprite instanceof zSprite; // true
-    anotherChildSprite instanceof childSprite; // true
