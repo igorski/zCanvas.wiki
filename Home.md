@@ -7,7 +7,7 @@ In this wiki, the API for the zCanvas and related objects is exposed and additio
 * [zCanvas API overview](https://github.com/igorski/zCanvas/wiki/zCanvas-overview)
 * [zCanvas.canvas](https://github.com/igorski/zCanvas/wiki/zCanvas.canvas)
 * [zCanvas.sprite](https://github.com/igorski/zCanvas/wiki/zCanvas.sprite)
-* [Helpers: Loader](https://github.com/igorski/zCanvas/wiki/zCanvas.loader)
+* [zCanvas.loader](https://github.com/igorski/zCanvas/wiki/zCanvas.loader)
 
 ### Use cases
 
