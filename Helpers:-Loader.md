@@ -25,3 +25,7 @@ Loader is _asynchronous_ (regardless of having been supplied a base64 string - w
 Loader will also apply the correct _crossOrigin_-attribute onto the resulting HTMLImageElement when applicable (e.g. when _source_ actually points to a URL on a server of a different origin).
 
 (!) When storing Images on a CDN, ensure that the correct Cross Origin (CORS) headers are provided when accessing the Images, otherwise the zCanvas is not allowed to perform operations on the Image.
+
+## Sprite.setBitmap
+
+If you are changing a Sprite's Bitmap content at runtime (using the _setBitmap()_-method of a Sprite), Loader is actually invoked prior to rendering the new Bitmap. This should ensure that the Sprite will wait rendering until the new Image has been downloaded and been verified to be ready for rendering.
