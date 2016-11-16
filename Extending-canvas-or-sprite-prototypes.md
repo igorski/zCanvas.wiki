@@ -7,7 +7,7 @@ Example:
     const betterSprite = function() {};
     zCanvas.sprite.extend( betterSprite );
 
-    new betterSprite() instanceof zSprite; // === true
+    new betterSprite() instanceof zCanvas.sprite; // === true
 
 In case you wish to override the existing methods, but also wish to call the original implementation, you can use the "_super()_"-method available to all extensions. The method signature is like so:
 
@@ -48,5 +48,5 @@ The _extend_-method is also available in the extended canvas/sprite prototypes, 
     }
     betterSprite.extend( evenBetterSprite );
 
-    evenBetterSprite instanceof zSprite;      // === true
-    evenBetterSprite instanceof betterSprite; // === true
+    evenBetterSprite instanceof zCanvas.sprite; // === true
+    evenBetterSprite instanceof betterSprite;   // === true
