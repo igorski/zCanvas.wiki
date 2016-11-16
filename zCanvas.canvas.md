@@ -1,5 +1,7 @@
 # zCanvas.canvas
 
+The core actor of the zCanvas library. Creating an instance of _zCanvas.canvas()_ creates a HTMLCanvasElement that can be inserted into your document to render your graphics. The _zCanvas.canvas_ object then acts as an API to interact with the canvas, add Sprites, etc.
+
 ### constructor
 
     zCanvas.canvas( options )
