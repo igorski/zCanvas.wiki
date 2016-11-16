@@ -33,3 +33,4 @@ For additional interactions (for instance checking for collisions between object
 
 * [Collision detection](https://github.com/igorski/zCanvas/wiki/Collision-detection)
 * [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation)
+* [Extending canvas or sprite prototypes](https://github.com/igorski/zCanvas/wiki/Extending-canvas-or-sprite-prototypes)
