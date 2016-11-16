@@ -24,10 +24,10 @@ For additional interactions (for instance checking for collisions between object
 
 ### API
 
-* [zCanvas API overview](https://github.com/igorski/zCanvas/wiki/zCanvas-overview)
 * [zCanvas.canvas](https://github.com/igorski/zCanvas/wiki/zCanvas.canvas)
 * [zCanvas.sprite](https://github.com/igorski/zCanvas/wiki/zCanvas.sprite)
 * [zCanvas.loader](https://github.com/igorski/zCanvas/wiki/zCanvas.loader)
+* [zCanvas.collision]()
 
 ### Use cases
 
