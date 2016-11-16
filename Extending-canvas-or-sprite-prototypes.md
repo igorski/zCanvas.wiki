@@ -48,5 +48,5 @@ The _extend_-method is also available in the extended canvas/sprite prototypes, 
     }
     betterSprite.extend( evenBetterSprite );
 
-    evenBetterSprite instanceof zSprite;     // === true
-    evenBetterSprite instanceof childSprite; // === true
+    evenBetterSprite instanceof zSprite;      // === true
+    evenBetterSprite instanceof betterSprite; // === true
