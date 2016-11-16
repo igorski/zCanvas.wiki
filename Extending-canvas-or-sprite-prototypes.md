@@ -21,7 +21,7 @@ Example calling parent constructor:
 
     function betterSprite( options ) {
         // calls zCanvas.sprite constructor and applies it onto this betterSprite-instance
-        spriteInheritingFunction.super( this, "constructor", options );
+        betterSprite.super( this, "constructor", options );
     }
     zCanvas.sprite.extend( betterSprite );
 
