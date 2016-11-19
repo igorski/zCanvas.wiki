@@ -27,7 +27,7 @@ For additional interactions (for instance checking for collisions between object
 * [zCanvas.canvas](https://github.com/igorski/zCanvas/wiki/zCanvas.canvas)
 * [zCanvas.sprite](https://github.com/igorski/zCanvas/wiki/zCanvas.sprite)
 * [zCanvas.loader](https://github.com/igorski/zCanvas/wiki/zCanvas.loader)
-* [zCanvas.collision]()
+* [zCanvas.collision](https://github.com/igorski/zCanvas/wiki/zCanvas.collision)
 
 ### Use cases
 
