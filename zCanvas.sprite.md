@@ -127,6 +127,10 @@ Retrieve the HTMLImageElement or HTMLCanvasElement that describes the sprites co
 
 Updates / replaces the image contents of the sprite (for instance: to swap spritesheets). Like in the constructor, _image_ can be either a String, HTMLImageElement or HTMLCanvasElement. _optionalNewWidth_ and _optionalNewHeight_ are numerical values which can be supplied in case the bounding box dimensions of the sprite are to be altered to match the new image source.
 
+    switchAnimation( sheetIndex )
+
+Switches the current animation that should be playing in this sprites spritesheet. Given number _sheetIndex_ defines the index in this sprites _sheet_-Array to use (also see [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation))
+
     setParent( anotherSprite )
 
 Sets a reference to the parent sprite in case this sprite is stacked onto the display list of another sprite. Should never be invoked manually but is invoked automatically during _addChild()_ / _removeChild()_-operations.
@@ -217,10 +221,6 @@ boolean indicating whether the user is currently hovering over this sprite, note
 
 A reference to the _zCanvas.canvas_ containg the sprite. If the sprite is not present on a display list (either of the _zCanvas.canvas_ or on another sprite that is present on the canvas) this will be _null_.
 
-    sheet
-
-A reference to the spritesheet Array describing the spritesheet that is the sprites Bitmap. If the sprite has no sheet (and merely a single, static image, or no bitmap at all), this will be _null_.
-
     last
     next
 
@@ -229,10 +229,6 @@ Are references to other sprite present on this sprites _canvas_. These are appen
 ### protected methods
 
 These should be used internally:
-
-    switchAnimation( sheetIndex )
-
-Switch the current animation that should be playing in this sprites spritesheet. Given number _sheetIndex_ defines the index in this sprites _sheet_-Array to use (also see [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation))
 
     updateAnimation()
 
