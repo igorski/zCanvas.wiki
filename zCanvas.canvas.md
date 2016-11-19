@@ -71,10 +71,6 @@ Will return a boolean indicating whether the given sprite is present on the canv
 
 If the canvas isn't animatable (and as such doesn't render upon each _requestAnimationFrame_) this method should be invoked whenever the state of the canvas has changed (e.g. _when the visual contents should change_). This method will invoke a new render request which updates the visual contents of the zCanvas. This method is proxied and will wait for the next _requestAnimationFrame_ before updating, as such repeated invocations of this method will only execute the resulting render once (when the animation frame callback fires) and not repeatedly for each invocation. Note: when adding/removing children to/from the canvas this method is called automatically.
 
-    getChildrenUnderPoint( x, y, width, height, optionalOnlyCollidables )
-
-Will return an array of Sprite-Objects that are present at the given coordinate and rectangle. This can be used in conjunction with the zCanvas.sprite._collidesWith()_-method for fast collision detection. _x_, _y_, _width_ and _height_ values are all numbers and relative to the canvas pane. _optionalOnlyCollidables_ is an optional boolean (defaults to false). When only collidables are requested, the result will only contain the sprites that are registered to be collidable (this will prevent background images from appearing in the result). 
-
     getFrameRate()
 
 Will return the frame rate of the canvas instance.
