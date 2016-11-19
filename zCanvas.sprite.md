@@ -230,9 +230,9 @@ Are references to other sprite present on this sprites _canvas_. These are appen
 
 These should be used internally:
 
-    switchAnimation( tileObject )
+    switchAnimation( sheetIndex )
 
-Switch the current animation that should be playing in this sprites spritesheet. Given _tileObject_ is an entry in this sprites _sheet_-Array (also see [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation))
+Switch the current animation that should be playing in this sprites spritesheet. Given number _sheetIndex_ defines the index in this sprites _sheet_-Array to use (also see [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation))
 
     updateAnimation()
 
