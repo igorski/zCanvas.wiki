@@ -33,7 +33,7 @@ You can cluster several animations (a.k.a. different _states_ for your character
 
 ## Using a sprite sheet with a _zCanvas.sprite_
 
-A sprite sheet is passed to a _zCanvas.sprite_ as any other image, namely by providing a _bitmap_ to the constructors initializer Object, or by calling _setBitmap()_ directly. The same can be done for a sprite sheet, where on one part you provide the bitmap, and the other you provide the sheet (just keep in mind that the width and height of your sprites bounding box are a _single tile in the sheet size, NOT the full Bitmap size_). You can do this by either providing a _sheet_ to the constructors initializer Object or by calling _setSheet()_ directly. The sheet is provided as an Array that contains Objects describing each animation/state. These Objects are of the following type:
+A sprite sheet is passed to a _zCanvas.sprite_ as any other image, namely by providing a _bitmap_ to the constructors initializer Object, or by calling _setBitmap()_ directly. The same can be done for a sprite sheet, where on one part you provide the bitmap, and on the other you provide the sheet. You can do this by either providing a _sheet_ to the constructors initializer Object or by calling _setSheet()_ directly (just keep in mind that the width and height of your sprites bounding box are a _single tile in the sheet size, NOT the full Bitmap size_). The sheet is provided as an Array that contains Objects describing each animation/state. These Objects are of the following type:
 
     {
         row: number,
