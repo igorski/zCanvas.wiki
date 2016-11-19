@@ -54,3 +54,22 @@ where all properties are required with the exception of _onComplete_ being optio
 Animations will loop indefinitely unless you specifically change the animation (see _zCanvas.sprite.switchAnimation()_). This can be desired, but maybe you want to be notified when an animation ends (for instance: because the animation is an explosion that at the end should clean up the sprite). For this purpose you can define an _onComplete_ handler that is fired as soon as the last frame of the animation has played for its full duration.
 
 You can calculate an appropriate value for _fpt_ by using the frame rate of the _zCanvas.canvas_. If the framerate is for instance 60 fps, there will be 60 frames in a single second. If you have an animation that consists of 15 tiles/frames that you wish to display over a full second, the _frames per tile_ are: (60 fps / 15 tiles ==) 4 frames per tile.
+
+### Example sheet list
+
+This is an example list for the Prince of Persia sprite displayed above.
+
+ var list = [
+    { row: 0, col: 0, amount: 9,  fpt: 4 }, // turnaround from standstill
+    { row: 0, col: 9, amount: 9,  fpt: 4 }, // turnaround while running
+    { row: 1, col: 0, amount: 8,  fpt: 4 }, // running to standstill
+    { row: 1, col: 8, amount: 13, fpt: 4 }, // running animation
+    { row: 2, col: 0, amount: 16, fpt: 4, onComplete: onHanging }, // grab ledge 
+    // etc. etc...
+ ];
+
+The sprite will automatically assign the first animation (index 0 in the list Array) as the starting animation and loop it indefinitely. If you want to change your animation to reflect a different state for your sprite, you simply invoke:
+
+    switchAnimation( tileIndex )
+
+on your _zCanvas.sprite_ instance and provide numerical value _tileIndex_ to indicate which animation inside your sheet list should play next.
