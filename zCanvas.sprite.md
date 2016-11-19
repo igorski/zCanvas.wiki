@@ -173,7 +173,7 @@ Will return a boolean indicating whether the given sprite is present on this spr
 
     dispose()
 
-Invoking this method will clean up this sprites display list as well as recursively invoke the disposal of all children on its display list.
+Invoking this method will remove this sprite from its parents display list, clean up this sprites display list as well as recursively invoke the disposal of all its children.
 
 ### event handlers
 
