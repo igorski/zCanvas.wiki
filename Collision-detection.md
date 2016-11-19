@@ -1,16 +1,20 @@
 # Collision detection
 
-If you're reading this, it's likely you're interested in using zCanvas in a game-related context. zCanvas supplies two different methods for dealing with resolving collision between your games actors (visualised as _zCanvas.sprite_). Regardless of these implementations it's good to know some best practices that should apply to any method of resolving collisions :
+If you're reading this, it's likely you're interested in using zCanvas in a game-related context, but it's not uncommon to require collision resolving in other application contexts. zCanvas supplies two different methods for dealing with resolving collision between your sprites. Regardless of these implementations it's good to know some best practices that should apply to any method of resolving collisions :
+
+### For games
 
 Collision detection should occur in your game's loop prior to updating the on-screen content (e.g. either in the "update"-method of your _zCanvas.sprite_ Objects or in a custom handler provided in the _onUpdate_-property of the _zCanvas.canvas_ initializer Object). As such, this happens prior to rendering each individual frame, which means this will happen _n_ amount of times per second (where _n_ is the framerate) PER sprite that needs collision detection. This means a lot of calculations will occur, and this is before the number crunching for actually DRAWING the onscreen content occurs, so it's best to keep the amount of calculations to a minimum.
 
 Let's assume that we have a platform-style game with gravity (i.e. our character can "fall" when not standing on a floor) and with projectiles. This means we're likely to check whether our character collides with another object, which can be either a floor (which is OK, but should halt movement) or a projectile (which has devastating results for the characters health, but wouldn't necessarily halt movement).
 
-Instead of querying EVERY game object present in the current scene, it makes more sense to check against the objects that are actually in the vicinity of the character. It is illogical to check whether the character collides with an object that is on the other side of the screen. As such, [_zCanvas.collision_](https://github.com/igorski/zCanvas/wiki/zCanvas.collision) provides a convenience method that will fetch an Array of all sprites that are present at a certain point:
+### In general
+
+Instead of querying EVERY game object present in the current scene, it makes more sense to check against the objects that are actually in the vicinity of the sprite. It is illogical to check whether a sprite collides with an object that is on the other side of the screen. As such, [_zCanvas.collision_](https://github.com/igorski/zCanvas/wiki/zCanvas.collision) provides a convenience method that will fetch an Array of all sprites that are present at a certain point:
 
     getChildrenUnderPoint( spriteList, x, y, width, height, optionalOnlyCollidables )
 
-By invoking this method with the characters current coordinates and dimensions (AND by passing 'true' for the onlyCollidables argument) we'll receive an Array that will contain only sprites that occupy the canvas at the given area, and thus are elligible for collisions with the character. By passing 'true' for the onlyCollidables argument we're also sure that we only get a list of zSprites that are actually collidable (for instance : the background might be a sprite but has no impact on any other object, so we can omit checking its boundaries).
+By invoking this method with the sprites current coordinates and dimensions (for numerical values _x_, _y_, _width_ and _height_) we'll receive an Array that will contain only the sprites that occupy the canvas at the given area, and thus are elligible for collisions with your sprite. By passing 'true' for the optional boolean _optionalOnlyCollidables_ argument we're also sure that we only get a list of zSprites that are actually defined to be collidable (for instance : the background might be a sprite but has no impact on any other object, so we can omit checking its boundaries).
 
 If the resulting Array has a length larger than 0, we can perform an in-depth check whether we're actually colliding with any of these objects. We can do this at two different resolutions: 
 
