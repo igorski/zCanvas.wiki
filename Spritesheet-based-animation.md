@@ -59,14 +59,14 @@ You can calculate an appropriate value for _fpt_ by using the frame rate of the 
 
 This is an example list for the Prince of Persia sprite displayed above.
 
- var list = [
-    { row: 0, col: 0, amount: 9,  fpt: 4 }, // turnaround from standstill
-    { row: 0, col: 9, amount: 9,  fpt: 4 }, // turnaround while running
-    { row: 1, col: 0, amount: 8,  fpt: 4 }, // running to standstill
-    { row: 1, col: 8, amount: 13, fpt: 4 }, // running animation
-    { row: 2, col: 0, amount: 16, fpt: 4, onComplete: onHanging }, // grab ledge 
-    // etc. etc...
- ];
+    var list = [
+        { row: 0, col: 0, amount: 9,  fpt: 4 }, // turnaround from standstill
+        { row: 0, col: 9, amount: 9,  fpt: 4 }, // turnaround while running
+        { row: 1, col: 0, amount: 8,  fpt: 4 }, // running to standstill
+        { row: 1, col: 8, amount: 13, fpt: 4 }, // running animation
+        { row: 2, col: 0, amount: 16, fpt: 4, onComplete: onHanging }, // grab ledge 
+        // etc. etc...
+    ];
 
 The sprite will automatically assign the first animation (index 0 in the list Array) as the starting animation and loop it indefinitely. If you want to change your animation to reflect a different state for your sprite, you simply invoke:
 
