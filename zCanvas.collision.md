@@ -12,6 +12,8 @@ The most accurate form of collision detection: by checking at the pixel level wh
 
 Given _sprite1_ and _sprite2_ should both be instances of _zCanvas.sprite_. This method will calculate whether the current position of both sprites causes a collision between the pixels of both sprites Bitmaps (can be transparent PNG's). Boolean value _optionalReturnAsCoordinate_ is optional (defaults to false). When false, this method will return a boolean value true/false to indicate whether a collision has occurred, when true this method will return an Object with numerical properties _x_ and _y_ which determine at what offset (relative to _sprite1_'s bounding box) the pixel collision has occurred. This can be used to accurately resolve your collisions (for instance for platform games, see demo1 listed in the README file).
 
+Note: this method first checks whether the given sprites actually intersect at the bounding box level. If this is false, all pixel walking calculations are omitted (as the end result would be the same: _no collision_).
+
     getPixelArray( sprite, rect )
 
 Used internally by the _pixelCollision_-method to retrieve an Array of pixels for given _zCanvas.sprite_ instance _sprite_. The pixels are not created from the entirety of given sprites Bitmap, but only for the area described in rectangle (Object w/ numerical values _left_, _top_, _width_ and _height_). This can be used to more efficiently check collisions if only a small area of a sprites Bitmap is affected. 
