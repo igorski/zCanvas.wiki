@@ -14,7 +14,7 @@ Will construct a new _zCanvas.sprite_ instance. The options argument is an Objec
          bitmap: Image|HTMLCanvasElement|string,
          collidable: boolean,
          mask: boolean,
-         sheet: Array.<{ row: number, col: number, amount: number, fpt: 5 }>
+         sheet: Array.<{ row: number, col: number, amount: number, fpt: 5, onComplete: Function }>
     }
 
  _x_ and _y_ define the coordinates of the sprite (defaults to 0, 0) while required properties _width_ and _height_ describe the dimensions it occupies on the canvas.
@@ -126,6 +126,10 @@ Retrieve the HTMLImageElement or HTMLCanvasElement that describes the sprites co
     setBitmap( image, optionalNewWidth, optionalNewHeight )
 
 Updates / replaces the image contents of the sprite (for instance: to swap spritesheets). Like in the constructor, _image_ can be either a String, HTMLImageElement or HTMLCanvasElement. _optionalNewWidth_ and _optionalNewHeight_ are numerical values which can be supplied in case the bounding box dimensions of the sprite are to be altered to match the new image source.
+
+    setSheet( sheet )
+
+Updates / replace the sheet description of the sprite. Like in the constructor, _sheet_ is an Array of _{ row: number, col: number, amount: number, fpt: 5, onComplete: Function }_ objects. See [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation) for more details.
 
     switchAnimation( sheetIndex )
 
