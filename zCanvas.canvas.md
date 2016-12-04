@@ -19,13 +19,13 @@ Constructs a new zCanvas.canvas-instance. The _options_ argument is an Object th
         debug: boolean
     }
 
-_width_ and _height_ define the dimensions as numbers (this defaults to 300 x 300 pixels)
-_animate_ is a boolean value that indicates whether the canvas will redraw its contents constantly (on every animation frame, when true) or require the user to invoke a render manually (using _invalidate()_). When creating visual content within the context of a render/game loop you'd likely want this to be true.
-_smoothing_ specifies whether or not to use smoothing (true by default, better for photos) or not (better for pixel art)
-_stretchToFit_ specifies whether or not the canvas should stretch to fill the window width (defaults to false), this will always rescale on window resize / orientation change. See _stretchToFit()_.
-_fps_ defines the frame rate of the canvas, this will default to 60 and is only applicable if the canvas is animateable.
-_onUpdate_ is a function that will be called prior to rendering all sprites. This function can be used to synchronize a Sprite with its model, for instance in a game loop (also see _Sprite.update()_).
-_debug_ is a boolean that specifies whether or not all sprites should render their bounding box for debugging purposes.
+* _width_ and _height_ define the dimensions as numbers (this defaults to 300 x 300 pixels)
+* _animate_ is a boolean value that indicates whether the canvas will redraw its contents constantly (on every animation frame, when true) or require the user to invoke a render manually (using _invalidate()_). When creating visual content within the context of a render/game loop you'd likely want this to be true.
+* _smoothing_ specifies whether or not to use smoothing (true by default, better for photos) or not (better for pixel art)
+* _stretchToFit_ specifies whether or not the canvas should stretch to fill the window width (defaults to false), this will always rescale on window resize / orientation change. See _stretchToFit()_.
+* _fps_ defines the frame rate of the canvas, this will default to 60 and is only applicable if the canvas is animateable.
+* _onUpdate_ is a function that will be called prior to rendering all sprites. This function can be used to synchronize a Sprite with its model, for instance in a game loop (also see _Sprite.update()_).
+* _debug_ is a boolean that specifies whether or not all sprites should render their bounding box for debugging purposes.
 
 ### public methods
 
