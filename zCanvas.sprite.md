@@ -17,18 +17,18 @@ Will construct a new _zCanvas.sprite_ instance. The options argument is an Objec
          sheet: Array.<{ row: number, col: number, amount: number, fpt: 5, onComplete: Function }>
     }
 
- _x_ and _y_ define the coordinates of the sprite (defaults to 0, 0) while required properties _width_ and _height_ describe the dimensions it occupies on the canvas.
-_bitmap_ can be either:
-
-*     String (either base64 encoded image data, or URL to local Blob or remote file)
-*     HTMLImageElement
-*     HTMLCanvasElement
+* _x_ and _y_ define the coordinates of the sprite (defaults to 0, 0) while required properties _width_ and _height_ describe the dimensions it occupies on the canvas.
+* _bitmap_ can be either:
+ 
+1. String (either base64 encoded image data, or URL to local Blob or remote file)
+2. HTMLImageElement
+3. HTMLCanvasElement
 
 Not passing an bitmap will result in nothing being rendered on the canvas (unless you extend this sprite instance with custom _draw()_-logic (see below) and use it to draw graphics instead of rendering an image).
 
-_collidable_ indicates whether this sprite is elligible for collision checks (more on this later), this defaults to false.
-_mask_ can be set to true to use the pixel content of this sprite as a mask (will affect the underlying sprites).
-_sheet_ can be provided to use spritesheet based rendering for the sprites Bitmap. See [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation) for more details.
+* _collidable_ indicates whether this sprite is elligible for collision checks (more on this later), this defaults to false.
+* _mask_ can be set to true to use the pixel content of this sprite as a mask (will affect the underlying sprites).
+* _sheet_ can be provided to use spritesheet based rendering for the sprites Bitmap. See [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation) for more details.
 
 ### public methods
 
