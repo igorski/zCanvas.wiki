@@ -13,6 +13,7 @@ Constructs a new zCanvas.canvas-instance. The _options_ argument is an Object th
         height: number,
         animate: boolean,
         smoothing: boolean,
+        stretchToFit: boolean,
         fps: number,
         onUpdate: Function,
         debug: boolean
@@ -21,6 +22,7 @@ Constructs a new zCanvas.canvas-instance. The _options_ argument is an Object th
 _width_ and _height_ define the dimensions as numbers (this defaults to 300 x 300 pixels)
 _animate_ is a boolean value that indicates whether the canvas will redraw its contents constantly (on every animation frame, when true) or require the user to invoke a render manually (using _invalidate()_). When creating visual content within the context of a render/game loop you'd likely want this to be true.
 _smoothing_ specifies whether or not to use smoothing (true by default, better for photos) or not (better for pixel art)
+_stretchToFit_ specifies whether or not the canvas should stretch to fill the window width (defaults to false), this will always rescale on window resize / orientation change. See _stretchToFit()_.
 _fps_ defines the frame rate of the canvas, this will default to 60 and is only applicable if the canvas is animateable.
 _onUpdate_ is a function that will be called prior to rendering all sprites. This function can be used to synchronize a Sprite with its model, for instance in a game loop (also see _Sprite.update()_).
 _debug_ is a boolean that specifies whether or not all sprites should render their bounding box for debugging purposes.
@@ -106,6 +108,10 @@ Returns whether the zCanvas is animatable (when false, the zCanvas will require 
     setAnimatable( value )
 
 Sets the animatable state to boolean _value_. When true, the canvas will now render on each _requestAnimationFrame_. When false, only when _invalidate()_ is invoker either directly or via addition/removal of children in the display list).
+
+    stretchToFit( value )
+
+Given boolean _value_ indicates whether the canvas should stretch to fit the available window dimensions. When true the _width_ defined in the constructor/_setDimensions()_ is taken as the dominant dimension. The canvas will blow up to fit given width in the available window width, the canvas height will be scaled by ratio to avoid distortion of content. Note the canvas must have the correct CSS positioning to make it actually full screen (e.g. mind the margins and paddings of parent containers!)
 
     dispose()
 
