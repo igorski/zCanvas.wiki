@@ -111,7 +111,9 @@ Sets the animatable state to boolean _value_. When true, the canvas will now ren
 
     drawImage( imageSource, x, y, width, height, optSourceX, optSourceY, optSourceWidth, optSourceHeight )
 
-A safe method to draw the contents of given HTMLImageElement _imageSource_ onto the Canvas in that this method sanitizes all values to ensure no IndexSizeErrors occur (e.g. when image dimensions are 0 or negative / clipped contents exceed the canvas size / source clipping region exceeds image dimensions). In other words: a fail safe method to resolve a bigger problem in your code ;) _x_ and _y_ define the destination coordinate of the image, _width_ and _height_ define the destination size of the image. The remaining arguments are optional and should be used when you want to render an alternative rectangle from the source image. _aOptSourceX_ and _aOptSourceY_ define this rectangle coordinate (relative to _imageSource_s contents) and _aOptSourceWidth_ and _aOptSourceHeight_ define the dimensions of the alternative rectangle (relative to _imageSource_s contents).
+A safe method to draw the contents of given HTMLImageElement _imageSource_ onto the Canvas in that this method sanitizes all values to ensure no IndexSizeErrors occur (e.g. when image dimensions are 0 or negative / clipped contents exceed the canvas size / source clipping region exceeds image dimensions). In other words: a fail safe method to resolve a bigger problem in your code ;) _x_ and _y_ define the destination coordinate of the image, _width_ and _height_ define the destination size of the image.
+
+The remaining arguments are optional and should be used when you want to render only a specific part of given source image (as opposed to rendering the entire image). _aOptSourceX_ and _aOptSourceY_ define this alternative rectangle's coordinate (relative to the contents of _imageSource_) and _aOptSourceWidth_ and _aOptSourceHeight_ define the dimensions of the alternative rectangle (relative to the contents of _imageSource_).
 
     stretchToFit( value )
 
