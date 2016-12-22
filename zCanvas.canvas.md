@@ -109,6 +109,10 @@ Returns whether the zCanvas is animatable (when false, the zCanvas will require 
 
 Sets the animatable state to boolean _value_. When true, the canvas will now render on each _requestAnimationFrame_. When false, only when _invalidate()_ is invoker either directly or via addition/removal of children in the display list).
 
+    drawImage( imageSource, x, y, width, height, optSourceX, optSourceY, optSourceWidth, optSourceHeight )
+
+A safe method to draw the contents of given HTMLImageElement _imageSource_ onto the Canvas in that this method sanitizes all values to ensure no IndexSizeErrors occur (e.g. when image dimensions are 0 or negative / clipped contents exceed the canvas size / source clipping region exceeds image dimensions). In other words: a fail safe method to resolve a bigger problem in your code ;) _x_ and _y_ define the destination coordinate of the image, _width_ and _height_ define the destination size of the image. The remaining arguments are optional and should be used when you want to render an alternative rectangle from the source image. _aOptSourceX_ and _aOptSourceY_ define this rectangle coordinate (relative to _imageSource_s contents) and _aOptSourceWidth_ and _aOptSourceHeight_ define the dimensions of the alternative rectangle (relative to _imageSource_s contents).
+
     stretchToFit( value )
 
 Given boolean _value_ indicates whether the canvas should stretch to fit the available window dimensions. When true the _width_ defined in the constructor/_setDimensions()_ is taken as the dominant dimension. The canvas will blow up to fit given width in the available window width, the canvas height will be scaled by ratio to avoid distortion of content. Note the canvas must have the correct CSS positioning to make it actually full screen (e.g. mind the margins and paddings of parent containers!)
