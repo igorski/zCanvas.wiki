@@ -117,7 +117,9 @@ The remaining arguments are optional and should be used when you want to render 
 
     stretchToFit( value )
 
-Given boolean _value_ indicates whether the canvas should stretch to fit the available window dimensions. When true the _width_ defined in the constructor/_setDimensions()_ is taken as the dominant dimension. The canvas will blow up to fit given width in the available window width, the canvas height will be scaled by ratio to avoid distortion of content. Note the canvas must have the correct CSS positioning to make it actually full screen (e.g. mind the margins and paddings of parent containers!)
+Given boolean _value_ indicates whether the canvas should stretch to fit the available window dimensions. When true the _width_ defined in the constructor/_setDimensions()_ is taken as the dominant dimension. The canvas will blow up to fit given width in the available window width, the canvas height will be scaled by ratio to avoid distortion of content. Note: the canvas must have the correct CSS positioning to make it actually full screen (e.g. mind the margins and paddings of parent containers!)
+
+Unless _stretchToFit_ was specified during construction of the Canvas, this method has to be invoked manually whenever the orientation/window size changes. Only call this manually when you desire to maintain this logic on your own terms.
 
     dispose()
 
