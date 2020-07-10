@@ -6,7 +6,9 @@ zCanvas.loader is a helper Object that provides convenience methods to load Imag
 
 Loader is an Object with the following methods:
 
-    loadImage( source, callback, optImage )
+```
+loadImage( source, optImage ) : Promise
+```
 
 Where _source_ is a String containing either:
 
@@ -14,9 +16,9 @@ Where _source_ is a String containing either:
 * a path to a file on a remote/local origin
 * a path to a Blob URL     
 
-_callback_ is a Function that should be executed once loading has completed and the Image is ready for rendering as a Sprite. _optImage_ is an optional HTMLImageElement that can be passed into the function. This Image will be updated with the new source once loading has completed, if not defined a new Image will be created by the Loader.
+_optImage_ is an optional HTMLImageElement that can be passed into the function. This Image will be updated with the new source once loading has completed, if not defined a new Image will be created by the Loader.
 
-Loader is _asynchronous_ (regardless of having been supplied a base64 string - where content is theoretically available - or a URL to a remote file - which has to be downloaded - ). The reason being that having all Image data available is not the same as having a HTMLImageElement pointing to this data and actually be _ready for rendering_. Loader is responsible for ensuring that the Image is always ready when the callback is fired.
+loadImage is _asynchronous_ (regardless of having been supplied a base64 string - where content is theoretically available - or a URL to a remote file - which has to be downloaded - ). The reason being that having all Image data available is not the same as having an _HTMLImageElement_ pointing to this data and actually be _ready for rendering_. Loader is responsible for ensuring that the Image is always ready when the callback is fired. As such, _loadImage_ returns a Promise and is best used with _async/await_-syntax where applicable. The Promise will resolve with a wrapped image Object _{ width: number, height: number, image: HTMLImageElement }_
 
 Loader will also apply the correct _crossOrigin_-attribute onto the resulting HTMLImageElement when applicable (e.g. when _source_ actually points to a URL on a server of a different origin).
 
