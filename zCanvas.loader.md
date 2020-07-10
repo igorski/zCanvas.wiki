@@ -24,6 +24,6 @@ Loader will also apply the correct _crossOrigin_-attribute onto the resulting HT
 
 (!) When storing Images on a CDN, ensure that the correct Cross Origin (CORS) headers are provided when accessing the Images, otherwise the zCanvas is not allowed to perform operations on the Image.
 
-## Sprite.setBitmap
+## Using Loader.loadImage with Sprites / Sprite.setBitmap
 
-If you are changing a Sprite's Bitmap content at runtime (using the _setBitmap()_-method of a Sprite), Loader is actually invoked prior to rendering the new Bitmap. This should ensure that the Sprite will wait rendering until the new Image has been downloaded and been verified to be ready for rendering.
+If you are loading images to be used as the Bitmap source for a zCanvas.Sprite, you can directly use the _Sprite.setBitmap()_ method which invokes _Loader.loadImage()_ internally. This also ensures that the Sprite will defer rendering its contents until the new Image has been downloaded and been verified to be ready for rendering, as such you won't need to manually await the loading of image content.
