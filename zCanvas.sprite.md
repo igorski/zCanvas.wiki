@@ -16,8 +16,11 @@ Will construct a new _zCanvas.sprite_ instance. The options argument is an Objec
      height: number,
      bitmap: Image|HTMLCanvasElement|string,
      collidable: boolean,
+     interactive: boolean,
      mask: boolean,
-     sheet: Array.<{ row: number, col: number, amount: number, fpt: 5, onComplete: Function }>
+     sheet: Array.<{ row: number, col: number, amount: number, fpt: 5, onComplete: Function }>,
+     sheetTileWidth: number,
+     sheetTileHeight: number
 }
 ```
 
@@ -30,9 +33,11 @@ Will construct a new _zCanvas.sprite_ instance. The options argument is an Objec
 
 Not passing an bitmap will result in nothing being rendered on the canvas (unless you extend this sprite instance with custom _draw()_-logic (see below) and use it to draw graphics instead of rendering an image).
 
-* _collidable_ indicates whether this sprite is elligible for collision checks (more on this later), this defaults to false.
-* _mask_ can be set to true to use the pixel content of this sprite as a mask (will affect the underlying sprites).
-* _sheet_ can be provided to use spritesheet based rendering for the sprites Bitmap. See [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation) for more details.
+* _collidable_ indicates whether this sprite is elligible for collision checks (more on this later), this defaults to false
+* _interactive_ indicates whether this sprite can receive pointer interaction events (also see _setInteractive()_, defaults to false)
+* _mask_ can be set to true to use the pixel content of this sprite as a mask (will affect the underlying sprites)
+* _sheet_ can be provided to use spritesheet based rendering for the sprites Bitmap. See [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation) for more details
+* _sheetTileWidth_ and _sheetTileHeight_ are required when _sheet_ is defined
 
 ### public methods
 
