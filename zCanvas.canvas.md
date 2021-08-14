@@ -33,7 +33,7 @@ Constructs a new zCanvas.canvas-instance. The _options_ argument is an Object th
 * _backgroundColor_ defines the background color of the canvas, this defaults to null for transparency (also see _setBackgroundColor()_)
 * _animate_ is a boolean value that indicates whether the canvas will redraw its contents constantly (on every animation frame, when true) or require the user to invoke a render manually (using _invalidate()_). When creating visual content within the context of a render/game loop you'd likely want this to be true.
 * _smoothing_ specifies whether or not to use smoothing (true by default, better for photos) or not (better for pixel art)
-* _stretchToFit_ specifies whether or not the canvas should stretch to fill the window width (defaults to false), this will always rescale on window resize / orientation change. See _stretchToFit()_.
+* _stretchToFit_ specifies whether or not the canvas should stretch to fill the window (defaults to false), this will always rescale on window resize / orientation change. See _stretchToFit()_.
 * _preventEventBubbling_ specifies whether the canvas should prevent events to bubble down (defaults to false)
 * _parentElement_ is a DOM Element that be the container of the generated canvas element. When null during construction, _insertInPage()_ must be invoked.
 * _onUpdate_ is a function that will be called prior to rendering all sprites. This function can be used to synchronize a Sprite with its model, for instance in a game loop (also see _Sprite.update()_).
@@ -185,10 +185,10 @@ scale( xFactor, yFactor )
 Scale the contents of the canvas by given factors (_yFactor_ will default to match _xFactor_ when not specified). This can be used to create a full-screen canvas where the content is in fact at a smaller scale (for instance: for a pixel art type game you can afford to have the canvas be at a low resolution and use this method to fill the screen - you might want to disable smoothing there for crisp results -).
 
 ```
-stretchToFit( value, optMaintainAspectRatio )
+stretchToFit( value )
 ```
 
-Given boolean _value_ indicates whether the canvas should stretch to fit the available window dimensions. When true the _width_ defined in the constructor/_setDimensions()_ is taken as the dominant dimension. The canvas will blow up to fit given width in the available window width, when _optMaintainAspectRatio_ is set to true (defaults to false) the canvas height will be scaled by ratio to avoid distortion of content. Note: the canvas container must have the correct CSS positioning to make it actually full screen (e.g. mind the margins and paddings of parent containers!)
+Given boolean _value_ indicates whether the canvas should stretch to fit the available window dimensions. When true, the _width_ and _height_ defined in the constructor/_setDimensions()_ is used to calculate the dominant axis in relation to the actual window width and height. The canvas will blow up to fill the screen without distorting the canvas contents and _getWidth()_ and _getHeight()_ will return the calculated dimensions. Note: the canvas container must have the correct CSS positioning to make it actually full screen (e.g. mind the margins and paddings of parent containers!)
 
 Unless _stretchToFit_ was specified during construction of the Canvas, this method has to be invoked manually whenever the orientation/window size changes. Only call this manually when you desire to maintain this logic on your own terms.
 
