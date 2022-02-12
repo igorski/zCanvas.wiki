@@ -140,6 +140,12 @@ draw( canvasContext, viewport = null )
 This is the method that will actually render the sprite onto the _zCanvas.canvas_ so we can actually see it on screen. This method shouldn't be invoked manually as it is invoked by the zCanvas' render cycle. The _canvasContext_ is a reference to the 2D-context of the canvas on which we can render the visual representation of the sprite, _viewport_ is a reference to the zCanvas viewport (when defined). By default, this method will render the contents of the sprites associated Bitmap at the sprites bounding box relative to the canvas / optional viewport position. If a spritesheet was defined for the sprite, this method will render the appropriate tile in the Bitmap.
 
 ```
+insideBounds( x, y )
+```
+
+Verifies whether given coordinate is inside the Sprite bounds (comparing with the bounding box supplied by `getBounds()`). This is used internally by `handleInteraction()` to determine whether a Sprite should respond to an event. Can be overridden for custom logic, for instance when your sprite uses transformations during render.
+
+```
 collidesWith( anotherSprite )
 ```
 
