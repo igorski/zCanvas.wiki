@@ -8,11 +8,13 @@ zCanvas will render as fast as possible to meet the desired frame rate (either t
 
 If your application has no timer based logic in your sprites `update()` or canvas custom `update()`-handlers (for instance to adjust object properties / animate), you will not have to worry about anything...
 
-### a world simulation example
+### ...a world simulation example
 
-...unless you use the `update()` handlers to proceed to the next step in your "world simulation" (for instance: _to move an object to the right at the speed of 2 pixels per frame_), you might want to read on as now you have two different use cases to consider throttling...
+...unless you use the `update()` handlers to proceed to the next step in your "_world simulation_", for instance: to move an object to the right at the speed of 2 pixels per frame.
 
-## framesSinceLastRender
+In this case you might want to read on as now you have two different use cases that could make you consider _throttling_...
+
+## framesSinceLastUpdate
 
 The `update()` methods of your [sprites](https://github.com/igorski/zCanvas/wiki/zCanvas.sprite) or of the custom update handler you optionally provided to your zCanvas constructor, receives two arguments:
 
@@ -30,7 +32,7 @@ In this case, _framesSinceLastUpdate_ will always be (around) 1. You can even ch
 
 ```ts
 SpriteInstance.update( timestamp: DOMHighResTimeStamp, framesSinceLastUpdate: number ) {
-    this.setX( this.getX() + 2 ); // simply moving 2 pixels to the right per update
+    this.setX( this.getX() + 2 ); // simply moving 2 pixels to the right per frame
 }
 ```
 
@@ -43,11 +45,11 @@ Okay, maybe you don't want 60 fps ? Maybe you are:
 * doing something extremely taxing in your render routines (_your code only has a little over 16 ms to render each frame after all_)
 * maybe you want a more retro flavour to your animations and are rendering at a lower frame rate, such as 25 fps
 * or maybe you have a brilliantly artistic idea and want to adjust frame rates during gameplay, from 60, to 30, to 15, who knows ?
-* or MAYBE you want to render at 120 fps and are worried that this affects the performance on devices that can only offer 60 fps ?
+* or maybe you want to render at 120 fps and are worried that this affects the performance on devices that can only offer 60 fps ?
 
-...or maybe you are just concerned that your application will not perform as well on old phones because you are aware that though 60 fps is often achieved, at others a few frames might be dropped here and there.
+...or MAYBE you are just concerned that your application will not perform as well on old phones because you are aware that while 60 fps are often achieved, at others a few frames might be dropped here and there.
 
-In this case you want your "simulation" to proceed at the same speed. In other words: in our scenario where we want to move 2 pixels per frame at a desired frame rate of 60 fps, the simulation moves at 2px * 60 = 120 pixels per second.
+In this case you want your "simulation" to proceed at the same speed. In other words: in our scenario where we want to "_move 2 pixels per frame at a desired frame rate of 60 fps_", the simulation moves at 2px * 60 = _120 pixels per second_.
 
 If your frame rate is 30 fps, that means you would need to move 4 pixels instead of two (as the frame rate has halved). Luckily the math to address this is quite easy:
 
