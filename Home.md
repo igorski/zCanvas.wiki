@@ -8,7 +8,7 @@ This page documents the generic outline for using zCanvas by briefly describing 
 
 ### Core actors
 
-A [zCanvas.canvas](https://github.com/igorski/zCanvas/wiki/zCanvas.canvas) is the root of your zCanvas project. It is basically a wrapper for the HTML5 <canvas> element that provide a simple API to work with sprites.
+A [zCanvas.canvas](https://github.com/igorski/zCanvas/wiki/zCanvas.canvas) is the root of your zCanvas project. It is basically a wrapper for the HTML5 <canvas> element that provides an API to work with sprites.
 
 A [zCanvas.sprite](https://github.com/igorski/zCanvas/wiki/zCanvas.sprite) can be seen as a "drawable", in other words : an object that has a visual representation. This can be a photo or graphic, or - in the context of a game - a bullet, character, etc. Sprites are _children_ of the _zCanvas.canvas_ in a concept known as a "Display list", which is a hierarchical list of visual objects. Not only the canvas has this list, but sprites themselves can have a display list (containing other child sprites).
 
