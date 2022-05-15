@@ -38,8 +38,8 @@ Constructs a new zCanvas.canvas-instance. The _options_ argument is an Object th
 * _stretchToFit_ specifies whether or not the canvas should stretch to fill the window (defaults to false), this will always rescale on window resize / orientation change. See _stretchToFit()_.
 * _preventEventBubbling_ specifies whether the canvas should prevent events to bubble down (defaults to false)
 * _parentElement_ is a DOM Element that be the container of the generated canvas element. When null during construction, _insertInPage()_ must be invoked.
-* _onUpdate_ is a function that will be called prior to rendering all sprites. This function can be used to synchronize a Sprite with its model, for instance in a game loop (also see _Sprite.update()_).
-* _viewport_ is an Object describing the optional viewport dimensions (see _setViewport()_ or [Rendering large content within a fixed viewport](https://github.com/igorski/zCanvas/wiki/Rendering-large-content-within-a-fixed-viewport)).
+* _onUpdate_ is a function that will be called prior to rendering all sprites. This function can be used to synchronize a Sprite with its model, for instance in a game loop (also see _Sprite.update()_ and [throttled updates](https://github.com/igorski/zCanvas/wiki/Rendering-performance-and-throttled-updates)).
+* _viewport_ is an Object describing the optional viewport dimensions (see _setViewport()_ or [rendering large content within a fixed viewport](https://github.com/igorski/zCanvas/wiki/Rendering-large-content-within-a-fixed-viewport)).
 * _handler_ is a Function which is invoked on certain state changes (e.g. viewport positioning) which can be used to sync zCanvas state externally.
 * _debug_ is a boolean that specifies whether or not all sprites should render their bounding box for debugging purposes.
 
