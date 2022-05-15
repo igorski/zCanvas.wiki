@@ -211,7 +211,7 @@ getParent(): Sprite|Canvas
 If the sprite is stacked onto the display list of another sprite, this returns the parent sprite. If the sprite was added directly onto the _zCanvas.canvas_ display list, it will return the canvas. If the sprite is not present on any display list, this will return _null_.
 
 ```ts
-setCanvas( zCanvas )
+setCanvas( zCanvas: Canvas )
 ```
 
 Stores a reference to the _zCanvas.canvas_ instance that will be rendering this sprite.
