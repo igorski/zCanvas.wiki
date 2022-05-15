@@ -34,4 +34,5 @@ For additional interactions (for instance checking for collisions between object
 * [Collision detection](https://github.com/igorski/zCanvas/wiki/Collision-detection)
 * [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation)
 * [Extending canvas or sprite prototypes](https://github.com/igorski/zCanvas/wiki/Extending-canvas-or-sprite-prototypes)
+* [Rendering performance and throttled update](https://github.com/igorski/zCanvas/wiki/Rendering-performance-and-throttled-updates)
 * [Rendering large content within a fixed viewport](https://github.com/igorski/zCanvas/wiki/Rendering-large-content-within-a-fixed-viewport)
