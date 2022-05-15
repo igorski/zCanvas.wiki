@@ -131,7 +131,7 @@ update( timestamp: DOMHighResTimeStamp, framesSinceLastUpdate: number )
 
 This is the method that is invoked by the _zCanvas.canvas_ render cycle just prior to calling the sprites _draw()_-method. This can be used to update the state and properties of the sprite (or its related model) prior to the next render cycle. The value _timestamp_ can be used for calculating properties that should change over time. Using this timestamp has the benefit that no expensive timeouts or intervallic methods have to be used and that your animations will be synced strictly to a clock, which is convenient when the application loses focus (for instance if the user switches tabs in the browser). A likely use case for this method is to update the location of a self-moving Object, or to check for collisions with other sprites and update the state accordingly (more on collision detection [here](https://github.com/igorski/zCanvas/wiki/Collision-detection)).
 
-_framesSinceLastUpdate_ describes the amount of (requestAnimation)frames after the previous update have elapsed. This is usually 1.
+_framesSinceLastUpdate_ describes the amount of (requestAnimation)frames that have elapsed since the previous invocation of the `update()`-method. [This value might be of interest if you intend to use the `update()`-method to change the state of your (game) environment to adjust position / animation](https://github.com/igorski/zCanvas/wiki/Rendering-performance-and-throttled-updates).
 
 (!) This method will NOT be invoked if zCanvas has been constructed with a custom _onUpdate_-handler specified.
 
