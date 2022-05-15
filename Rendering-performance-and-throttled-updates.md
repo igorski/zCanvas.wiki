@@ -38,7 +38,7 @@ SpriteInstance.update( timestamp: DOMHighResTimeStamp, framesSinceLastUpdate: nu
 
 Simple enough (and also the way [Demo #1](https://rawgit.com/igorski/zcanvas/master/examples/demo1.html) works). Please do read about the following scenario though, because you might want to consider the possibility that _frames can be dropped when your device is under stress_ :
 
-### I want to throttle speeds or support low powered devices
+### "I want to throttle speeds or support low powered devices"
 
 Okay, maybe you don't want 60 fps because you are:
 
