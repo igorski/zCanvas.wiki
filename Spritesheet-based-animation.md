@@ -20,7 +20,7 @@ The only thing to keep in mind is the _maximum image file size_ most browsers ac
 
 A sprite sheet does not have to be a single strip of tiles, but can be a matrix. For example consider this sheet of the Prince of Persia 2 character:
 
-![Prince of Persia 2 character sprite sheet](https://camo.githubusercontent.com/64bae72cfb91f327db4c01cbc02f8ad14570128a/68747470733a2f2f646c2e64726f70626f782e636f6d2f732f676e38356a71307263676e636861752f7072696e63655f6f665f7065727369612e676966)
+![Prince of Persia 2 character sheet](https://github.com/igorski/zCanvas/assets/730069/f714e1fd-393d-4adb-bd46-a24afb1a92f7)
 
 You may see several different animations, for instance:
 
@@ -31,9 +31,9 @@ You may see several different animations, for instance:
 
 You can cluster several animations (a.k.a. different _states_ for your character/object) in this matrix. Just remember that in zCanvas a unique animation/state cannot exceed a single row.
 
-## Using a sprite sheet with a _zCanvas.sprite_
+## Using a sprite sheet with a _Sprite_
 
-A sprite sheet is passed to a _zCanvas.sprite_ as any other image, namely by providing a _bitmap_ to the constructors initializer Object, or by calling _setBitmap()_ directly. The same can be done for a sprite sheet, where on one part you provide the bitmap, and on the other you provide the sheet. You can do this by either providing a _sheet_ to the constructors initializer Object or by calling _setSheet()_ directly (just keep in mind that the width and height of your sprites bounding box are a _single tile in the sheet size, NOT the full Bitmap size_). The sheet is provided as an Array that contains Objects describing each animation/state. These Objects are of the following type:
+A sprite sheet is passed to a _Sprite_ as any other image, namely by providing a _resourceId_ to the constructors initializer Object, or by calling `setResource()` directly. The same can be done for a sprite sheet, where on one part you provide the bitmap, and on the other you provide the sheet. You can do this by either providing a _sheet_ to the constructors initializer Object or by calling `setSheet()` directly (just keep in mind that the width and height of your sprites bounding box are a _single tile in the sheet size, NOT the full image size_). The sheet is provided as an Array that contains Objects describing each animation/state. These Objects are of the following type:
 
 ```ts
 type SpriteSheet {
