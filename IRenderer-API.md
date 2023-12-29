@@ -12,8 +12,9 @@ E.g., don't do :
 
 ```ts
 draw( renderer: IRenderer, viewport?: Viewport ): void {
-    const points = [];
+    const points = []; // allocate new Array on each render iteration
     for ( let i = 0; i < SIZE; ++i ) {
+        // allocate new Point on each loop iteration
         points.push({ x: i, y: i * Math.random() });
     }
     renderer.drawPath( points, "red );
