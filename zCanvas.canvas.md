@@ -221,7 +221,7 @@ Given boolean _value_ indicates whether the canvas should stretch to fit the ava
 
 Unless _stretchToFit_ was specified during construction of the Canvas, this method has to be invoked manually whenever the orientation/window size changes. Only call this manually when you desire to maintain this logic on your own terms. Preferably, construct the Canvas with `autoSize` and `stretchToFit` enabled when embedding a Canvas in a full-size container.
 
-```
+```ts
 setFullScreen( value: boolean, stretchToFit = false ): void
 ```
 Display the Canvas in full-screen mode. When _stretchToFit_ is false, the ratio of the specified Canvas dimensions is retained. When true, the Canvas will stretch to fill the screen. **NOTE** _always use stretchToFit_ when you are using pointer events with the Canvas, otherwise the pointer events will **not** correspond to the correct screen space (_a notorious "feature" of fullscreen mode across browsers!_)
@@ -229,9 +229,7 @@ Display the Canvas in full-screen mode. When _stretchToFit_ is false, the ratio 
 ```ts
 getCoordinate(): DOMRect
 ```
-
 Retrieves the bounding box of the Canvas' HTML element inside the DOM.
-
 
 ```ts
 dispose(): void
