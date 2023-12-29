@@ -2,7 +2,7 @@
 
 Loader is a helper class that provides convenience methods to load Images with a callback mechanism ensuring the loaded content is ready to be used in a Canvas context.
 
-**NOTE** It is unlikely you will need to use Loader directly. You can manage all image assets to be rendered in your Canvas using by [registering resources](https://github.com/igorski/zCanvas/wiki/Managing-Canvas-resources) instead.
+**NOTE** It is unlikely you will need to use Loader directly. You can manage all image assets to be rendered in your Canvas by [registering resources](https://github.com/igorski/zCanvas/wiki/Managing-Canvas-resources) instead.
 
 ## Using loader
 
