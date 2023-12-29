@@ -29,6 +29,12 @@ For additional interactions (for instance checking for collisions between object
 * [zCanvas.loader](https://github.com/igorski/zCanvas/wiki/zCanvas.loader)
 * [zCanvas.collision](https://github.com/igorski/zCanvas/wiki/zCanvas.collision)
 
+### Legacy API / migration guide
+
+For users of zCanvas version below 6.0.0
+
+ * [Legacy API / Migration guide](https://github.com/igorski/zCanvas/wiki/Legacy-API---Legacy-migration)
+
 ### Use cases
 
 * [Collision detection](https://github.com/igorski/zCanvas/wiki/Collision-detection)
