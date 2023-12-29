@@ -24,10 +24,11 @@ For additional interactions (for instance checking for collisions between object
 
 ### API
 
-* [zCanvas.canvas](https://github.com/igorski/zCanvas/wiki/zCanvas.canvas)
-* [zCanvas.sprite](https://github.com/igorski/zCanvas/wiki/zCanvas.sprite)
-* [zCanvas.loader](https://github.com/igorski/zCanvas/wiki/zCanvas.loader)
-* [zCanvas.collision](https://github.com/igorski/zCanvas/wiki/zCanvas.collision)
+* [Canvas](https://github.com/igorski/zCanvas/wiki/zCanvas.canvas)
+* [Sprite](https://github.com/igorski/zCanvas/wiki/zCanvas.sprite)
+* [Loader](https://github.com/igorski/zCanvas/wiki/zCanvas.loader)
+* [Canvas.collision](https://github.com/igorski/zCanvas/wiki/zCanvas.collision)
+* [IRenderer](https://github.com/igorski/zCanvas/wiki/IRenderer-API)
 
 ### Legacy API / migration guide
 
