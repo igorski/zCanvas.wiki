@@ -132,7 +132,7 @@ Verifies whether given coordinate is inside the Sprites bounds. This is used int
 collidesWith( anotherSprite: Sprite ): boolean
 ```
 
-Queries whether given _anotherSprite_ collides with this Sprite instance. This collision checks whether the (transformed) bounding box of the given Sprite overlaps the (transformed) bounding box of this Sprite. This is a fast operation and can suffice in most cases (e.g. shoot 'em up games). If however, one of either sprites has large transparent areas and you require maximum accuracy, it might be recommended to check collision at [the pixel level](https://github.com/igorski/zCanvas/wiki/Collision-detection#pixel-level-collision-detection.
+Queries whether given _anotherSprite_ collides with this Sprite instance. This collision checks whether the (transformed) bounding box of the given Sprite overlaps the (transformed) bounding box of this Sprite. This is a fast operation and can suffice in most cases (e.g. shoot 'em up games). If however, one of either sprites has large transparent areas and you require maximum accuracy, it might be recommended to check collision at [the pixel level](https://github.com/igorski/zCanvas/wiki/Collision-detection#pixel-level-collision-detection).
 
 ```ts
 getIntersection( anotherSprite: Sprite ): Rectangle | undefined
