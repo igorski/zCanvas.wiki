@@ -1,11 +1,11 @@
-Should you for whatever reason wish to use 5.1.10 version of zCanvas, you can find the original API here. If you wish to know what to update when migrating from an older version to 6.0.0 you can read the migration steps.
+Should you for whatever reason wish to use the `5.1.10` version of zCanvas (or below), you can find the original API here. If you wish to know what to update when migrating from an older version to `6.0.0` and up you can read the migration steps.
 
 ## Migration steps
 
 In an nutshell, these are the biggest changes:
 
  * `Collision` is no longer a separate export of the zcanvas package, but a property of the `Canvas` class
- * `Collision.getChildrenUnderPoint()` is now `Collision.getChildrenInArea()`
+ * `Collision.getChildrenUnderPoint()` is renamed to `Collision.getChildrenInArea()`
  * `Sprite.draw()` no longer receives a reference to the Canvas context, but rather an `IRenderer` instance. All context calls should be replaced with public methods of the IRenderer API
  * `CanvasRenderingContext2D.drawImage()`-calls with the 9-arity version of the method should be replaced with `IRenderer.drawCroppedImage()`
  * `Sprite.setBitmap()` no longer exists and should be replaced with `Sprite.setResource()` instead. This means using the `loadResource` method of the `Canvas` class to register resources first
@@ -406,7 +406,7 @@ A fast query to check whether the given _anotherSprite_ collides with an edge of
 
 which are relative to the edge of the current sprite instance. A use case for this method could be (in a game context) checking whether a character sprite is touching a floor sprite (by testing for edge 1, i.e. below the character sprite) and omit altering it's y-position (gravity causing it to "fall" when not touching any floor).
 
-NOTE : this method is designed to work with the "_getChildrenUnderPoint()_"-method of the _zCanvas.canvas_, providing it with _anotherSprite_ that is outside of this range will lead to unexpected, inaccurate results.
+NOTE : this method is designed to work with the "_getChildrenUnderPoint()_"-method of the _Collision_ object, providing it with _anotherSprite_ that is outside of this range will lead to unexpected, inaccurate results.
 
 ```ts
 getBitmap(): HTMLImageElement|HTMLCanvasElement
