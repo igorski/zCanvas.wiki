@@ -22,7 +22,7 @@ The method is async and resolves as soon as the image is loaded as an HTMLImageE
 
 *Loader will also apply the correct _crossOrigin_-attribute onto the resulting HTMLImageElement when applicable (e.g. when _source_ actually points to a URL on a server of a different origin).
 
-(!) When storing Images on a CDN, ensure that the correct Cross Origin (CORS) headers are provided when accessing the Images, otherwise the zCanvas is not allowed to perform operations on the Image.
+**NOTE** (!) When storing Images on a CDN, ensure that the correct Cross Origin (CORS) headers are provided when accessing the Images, otherwise the zCanvas is not allowed to perform operations on the Image.
 
 ```ts
 loadBitmap( source: string | Blob | File ): Promise<ImageBitmap>
