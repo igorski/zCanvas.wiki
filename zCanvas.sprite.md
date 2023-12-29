@@ -27,7 +27,7 @@ interface SpriteProps {
 
 * `x` and `y` define the coordinates of the Sprite (defaults to 0, 0) while properties `width` and `height` describe the dimensions in pixels it occupies on the Canvas (defaults to 10x10)
 * `rotation` specifies the angle at which the Sprite is displayed (defaults to 0). Rotations are specified in _degrees_
-* `resourceId` is the id under which an asset was registered in the Canvas. When provided, this asset will be rendered as an image. Not providing this value will result in _nothing_ being rendered on the Canvas (unless you extend this Sprite instance with custom `draw()`-logic (see below) and use it to draw graphics instead of rendering an image).
+* `resourceId` is the id under which an asset was registered in the Canvas. When provided, this asset will be rendered as an image. Not providing this value will result in _nothing_ being rendered on the Canvas (unless you extend this Sprite instance with custom `draw()`-logic (see below) and use it to draw graphics instead of rendering an image). Also see [resource management](https://github.com/igorski/zCanvas/wiki/Managing-Canvas-resources).
 * `collidable` indicates whether this Sprite is elligible for collision checks (more on this later), this defaults to false
 * `interactive` indicates whether this Sprite can receive pointer interaction events (also see `setInteractive()`, defaults to false)
 * `mask` can be set to true to use the pixel content of this sprite as a mask (will affect the underlying sprites)
@@ -156,7 +156,7 @@ getResourceId(): string
 setResource( resourceId: string, width?: number, height?: number ): void
 ```
 
-Get and set the identifier of the asset (registered in the _Canvas_ using `loadResource()`) that will be visualized by this Sprite. This an be invoked outside of the constructor to (for instance) swap sprite sheets. _width_ and _height_ can be supplied in case the bounding box dimensions of the Sprite are to be altered to match the new asset dimensions.
+Get and set the identifier of the asset (registered in the _Canvas_ using `loadResource()`) that will be visualized by this Sprite. This an be invoked outside of the constructor to (for instance) swap sprite sheets. _width_ and _height_ can be supplied in case the bounding box dimensions of the Sprite are to be altered to match the new asset dimensions. Also see [resource management](https://github.com/igorski/zCanvas/wiki/Managing-Canvas-resources).
 
 ```ts
 setSheet( sheet: SpriteSheet[], width?: number, height?: number ): void
