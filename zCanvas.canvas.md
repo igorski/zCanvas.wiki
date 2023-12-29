@@ -236,3 +236,17 @@ dispose(): void
 ```
 
 Invoking this method will clean up all listeners attached to the canvas and in turn invoke the disposal of all added children, the `Collision` class and dispose all resources registered using `loadResource()`.
+
+### public properties
+
+```ts
+collision: Collision
+```
+
+Instance of the [Collision](https://github.com/igorski/zCanvas/wiki/Collision-detection) class which can be used to resolve collisions between Sprites.
+
+```ts
+bbox: BoundingBox
+```
+
+The Bounding Box describing the Canvas bounds.
