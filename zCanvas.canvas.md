@@ -243,7 +243,7 @@ Invoking this method will clean up all listeners attached to the canvas and in t
 collision: Collision
 ```
 
-Instance of the [Collision](https://github.com/igorski/zCanvas/wiki/Collision-detection) class which can be used to resolve collisions between Sprites.
+Instance of the [Collision](https://github.com/igorski/zCanvas/wiki/zCanvas.collision) class which can be used to resolve collisions between Sprites.
 
 ```ts
 bbox: BoundingBox
