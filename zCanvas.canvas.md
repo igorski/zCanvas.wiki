@@ -2,7 +2,7 @@
 
 The core actor of the zCanvas library. Creating an instance of _Canvas_ creates an `HTMLCanvasElement` that can be inserted into your document to render your graphics. The Canvas instance then acts as an API to interact with the _HTML canvas_, add Sprites, etc.
 
-Each Canvas instance manages its own resources, meaning assets used for drawing, such as images.
+Each Canvas instance [manages its own resources](https://github.com/igorski/zCanvas/wiki/Managing-Canvas-resources), meaning assets used for drawing, such as images.
 
 ### constructor
 
