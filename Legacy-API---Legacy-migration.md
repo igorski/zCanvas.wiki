@@ -5,6 +5,7 @@ Should you for whatever reason wish to use 5.1.10 version of zCanvas, you can fi
 In an nutshell, these are the biggest changes:
 
  * `Collision` is no longer a separate export of the zcanvas package, but a property of the `Canvas` class
+ * `Collision.getChildrenUnderPoint()` is now `Collision.getChildrenInArea()`
  * `Sprite.draw()` no longer receives a reference to the Canvas context, but rather an `IRenderer` instance. All context calls should be replaced with public methods of the IRenderer API
  * `CanvasRenderingContext2D.drawImage()`-calls with the 9-arity version of the method should be replaced with `IRenderer.drawCroppedImage()`
  * `Sprite.setBitmap()` no longer exists and should be replaced with `Sprite.setResource()` instead. This means using the `loadResource` method of the `Canvas` class to register resources first
