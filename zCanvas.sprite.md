@@ -35,7 +35,7 @@ interface SpriteProps {
 * `collidable` indicates whether this Sprite is elligible for collision checks (more on this later), this defaults to false
 * `interactive` indicates whether this Sprite can receive pointer interaction events (also see `setInteractive()`, defaults to false)
 * `mask` can be set to true to use the pixel content of this sprite as a mask (will affect the underlying sprites)
-* `spriteSheet` can be provided to use spritesheet based rendering. See [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation) for more details
+* `spriteSheet` can be provided to use sprite sheet based rendering. See [Sprite sheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation) for more details
 
 ### public methods
 
@@ -160,19 +160,19 @@ getResourceId(): string
 setResource( resourceId: string, width?: number, height?: number ): void
 ```
 
-Get and set the identifier of the asset (registered in the _Canvas_ using `loadResource()`) that will be visualized by this Sprite. This an be invoked outside of the constructor to (for instance) swap spritesheets. _width_ and _height_ can be supplied in case the bounding box dimensions of the Sprite are to be altered to match the new asset dimensions.
+Get and set the identifier of the asset (registered in the _Canvas_ using `loadResource()`) that will be visualized by this Sprite. This an be invoked outside of the constructor to (for instance) swap sprite sheets. _width_ and _height_ can be supplied in case the bounding box dimensions of the Sprite are to be altered to match the new asset dimensions.
 
 ```ts
 setSheet( sheet: SpriteSheet[], width?: number, height?: number ): void
 ```
 
-Updates / replaces the sheet description of the Sprite. Like in the constructor, _sheet_ is an Array of _{ row: number, col: number, amount: number, fpt: 5, onComplete: Function }_ objects. _width_ and _height_ describe the size of each individual tile within the sheet. When not provided, these default to the Sprite bounds. See [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation) for more details.
+Updates / replaces the sheet description of the Sprite. Like in the constructor, _sheet_ is an Array of _{ row: number, col: number, amount: number, fpt: 5, onComplete: Function }_ objects. _width_ and _height_ describe the size of each individual tile within the sheet. When not provided, these default to the Sprite bounds. See [Sprite sheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation) for more details.
 
 ```ts
 switchAnimation( sheetIndex: number ): void
 ```
 
-Switches the current animation that should be playing in this sprites spritesheet. Given number _sheetIndex_ defines the index in this sprites _sheet_-Array to use (also see [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation))
+Switches the current animation that should be playing in this sprites sprite sheet. Given number _sheetIndex_ defines the index in this sprites _sheet_-Array to use (also see [Sprite sheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation))
 
 ```ts
 getParent(): DisplayObject<Sprite | Canvas> | undefined
@@ -251,7 +251,7 @@ _framesSinceLastUpdate_ describes the amount of (requestAnimation)frames that ha
 draw( renderer: IRenderer, viewport?: Viewport ): void
 ```
 
-This is the method that will actually render the Sprite content onto the _Canvas_ so we can actually see it on screen. This method shouldn't be invoked manually as it is invoked by the Canvas' render cycle. _renderer_ is a reference to the [IRenderer](https://github.com/igorski/zCanvas/wiki/IRenderer-API) instance used to render the visual representation of the Sprite using draw commands. _viewport_ is a reference to the Canvas viewport (when defined). By default, this method will render the contents of the Sprites associated resource at its sprites bounding box relative to the Canvas / optional Viewport position, using its optional transformations. If a spritesheet was defined for the sprite, this method will render the appropriate tile from the sheets Bitmap.
+This is the method that will actually render the Sprite content onto the _Canvas_ so we can actually see it on screen. This method shouldn't be invoked manually as it is invoked by the Canvas' render cycle. _renderer_ is a reference to the [IRenderer](https://github.com/igorski/zCanvas/wiki/IRenderer-API) instance used to render the visual representation of the Sprite using draw commands. _viewport_ is a reference to the Canvas viewport (when defined). By default, this method will render the contents of the Sprites associated resource at its sprites bounding box relative to the Canvas / optional Viewport position, using its optional transformations. If a sprite sheet was defined for the Sprite, this method will render the appropriate tile from the sheets Bitmap.
 
 If you wish to use custom rendering logic (for instance to draw shapes instead of images), this is the method to override.
 
