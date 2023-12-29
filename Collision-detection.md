@@ -56,4 +56,4 @@ which are relative to the edge of the current _Sprite_ instance. A use case for 
 
 ...is a more expensive variant as it requires more calculations (how it works : the Canvas will take a snapshot of the onscreen elements at a given rectangle and evaluate the non-transparent values of the pixels). However, depending on your context this might not be a bad solution. In most game situations this might indeed have the potential to use a lot of calculations in the render loop, but clever coding can reduce the toll here (for instance: only make one object collidable - such as a _Sprite_ that contains walls/floors as its Bitmap data - and reduce the need for checking collisions for _every_ sprite on your Canvas, but only between the "player" and the walls). Further more, you can also _cache_ a collidable resource to improve performance.
 
-Consult the _pixelCollision()_- and _cache()_ methods in the [_zCanvas.collision_](https://github.com/igorski/zCanvas/wiki/zCanvas.collision) helper on the implementation.
+Consult the _pixelCollision()_- and _cache()_ methods in the [_Collision_](https://github.com/igorski/zCanvas/wiki/zCanvas.collision) class on the implementation.
