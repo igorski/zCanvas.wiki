@@ -21,11 +21,7 @@ interface SpriteProps {
     collidable?: boolean;
     interactive?: boolean;
     mask?: boolean;
-    spriteSheet?: {
-        sheet      : SpriteSheet[];
-        tileWidth  : number;
-        tileHeight : number;
-    }
+    sheet?: SpriteSheet[];
 }
 ```
 
@@ -35,7 +31,7 @@ interface SpriteProps {
 * `collidable` indicates whether this Sprite is elligible for collision checks (more on this later), this defaults to false
 * `interactive` indicates whether this Sprite can receive pointer interaction events (also see `setInteractive()`, defaults to false)
 * `mask` can be set to true to use the pixel content of this sprite as a mask (will affect the underlying sprites)
-* `spriteSheet` can be provided to use sprite sheet based rendering. Optional values `tileWidth` and `tileHeight` specify the dimensions of each frame within the sheet (defaults to the provided `width` and `height` of the Sprite when not provided). See [Sprite sheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation) for more details
+* `sheet` can be provided to use sprite sheet based rendering. The provided values for `width` and height` now also describe the size of each individual tile within the sprite sheet. See [Sprite sheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation) for more details
 
 ### public methods
 
