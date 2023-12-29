@@ -1,10 +1,10 @@
 # Sprite sheets
 
-A _zCanvas.sprite_ Object always references a _single Bitmap_. However it is not unlikely that you want to have different visual states for your sprite if you're for instance creating a game, perhaps you will even be showing animations, for this purpose a _sprite sheet_ is your friend!
+A _Sprite_ instance always references a _single resource. However it is not unlikely that you want to have different visual states for your Sprite if you're for instance creating a game, perhaps you will even be showing animations, for this purpose a _sprite sheet_ is your friend!
 
 ## Sprite sheets for dummies
 
-A sprite sheet is basically a single image (usually with transparency, so PNG is your friend here!) that consists of multiple _tiles_, each of equal size. Each tile contains basically a different _frame_ of an animation. If you for instance have an animation of a walking character, each unique frame will appear as a tile in your sprite sheet.
+A sprite sheet is basically a single image (usually with transparency, so PNG is also your friend here!) that consists of multiple _tiles_, each of equal size. Each tile contains basically a different _frame_ of an animation. If you for instance have an animation of a walking character, each unique frame will appear as a tile in your sprite sheet.
 
 ## Creating a sprite sheet
 
@@ -35,14 +35,15 @@ You can cluster several animations (a.k.a. different _states_ for your character
 
 A sprite sheet is passed to a _zCanvas.sprite_ as any other image, namely by providing a _bitmap_ to the constructors initializer Object, or by calling _setBitmap()_ directly. The same can be done for a sprite sheet, where on one part you provide the bitmap, and on the other you provide the sheet. You can do this by either providing a _sheet_ to the constructors initializer Object or by calling _setSheet()_ directly (just keep in mind that the width and height of your sprites bounding box are a _single tile in the sheet size, NOT the full Bitmap size_). The sheet is provided as an Array that contains Objects describing each animation/state. These Objects are of the following type:
 
-    {
-        row: number,
-        col: number,
-        amount: number,
-        fpt: number,
-        onComplete: Function
-    }
-
+```ts
+type SpriteSheet {
+    row: number;
+    col: number;
+    amount: number;
+    fpt: number;
+    onComplete: ( sprite: Sprite ) => void;
+}
+```
 where all properties are required with the exception of _onComplete_ being optional. The properties describe:
 
  * **row**: the row index (starting at 0) for the animation
@@ -59,17 +60,21 @@ You can calculate an appropriate value for _fpt_ by using the frame rate of the 
 
 This is an example list for the Prince of Persia sprite displayed above.
 
-    var list = [
-        { row: 0, col: 0, amount: 9,  fpt: 4 }, // turnaround from standstill
-        { row: 0, col: 9, amount: 9,  fpt: 4 }, // turnaround while running
-        { row: 1, col: 0, amount: 8,  fpt: 4 }, // running to standstill
-        { row: 1, col: 8, amount: 13, fpt: 4 }, // running animation
-        { row: 2, col: 0, amount: 16, fpt: 4, onComplete: onHanging }, // grab ledge 
-        // etc. etc...
-    ];
+```ts
+const list = [
+    { row: 0, col: 0, amount: 9,  fpt: 4 }, // turnaround from standstill
+    { row: 0, col: 9, amount: 9,  fpt: 4 }, // turnaround while running
+    { row: 1, col: 0, amount: 8,  fpt: 4 }, // running to standstill
+    { row: 1, col: 8, amount: 13, fpt: 4 }, // running animation
+    { row: 2, col: 0, amount: 16, fpt: 4, onComplete: onHanging }, // grab ledge 
+    // etc. etc...
+];
+```
 
-The sprite will automatically assign the first animation (index 0 in the list Array) as the starting animation and loop it indefinitely. If you want to change your animation to reflect a different state for your sprite, you simply invoke:
+The Sprite will automatically assign the first animation (index 0 in the list Array) as the starting animation and loop it indefinitely. If you want to change your animation to reflect a different state for your Sprite, you simply invoke:
 
-    switchAnimation( tileIndex )
+```ts
+switchAnimation( tileIndex: number ): void
+```
 
-on your _zCanvas.sprite_ instance and provide numerical value _tileIndex_ to indicate which animation inside your sheet list should play next.
+on your _Sprite_-instance and provide numerical value _tileIndex_ to indicate which animation inside your sheet list should play next.
