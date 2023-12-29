@@ -23,8 +23,8 @@ By adjusting the viewport dimensions on document resize / orientation change or 
 
 ### Documentation
 
-Consult _setViewport()_ and _panViewport()_ in the [Canvas API](https://github.com/igorski/zCanvas/wiki/zCanvas.canvas).
+Consult `setViewport()` and `panViewport()` in the [Canvas API](https://github.com/igorski/zCanvas/wiki/zCanvas.canvas).
 
-There is also the [pannable viewport demo](https://rawgithub.com/igorski/zcanvas/master/examples/demo6.html) inside this repository.
+There is also the [pannable viewport demo](https://rawgithub.com/igorski/zcanvas/master/examples/demo7.html) inside this repository.
 
 For an advanced example where viewports are used along with panning and zooming, you can view the open source [BitMappery image editor code](https://github.com/igorski/bitmappery/blob/master/src/components/document-canvas/document-canvas.vue) which is built on top of zCanvas and using viewports.
