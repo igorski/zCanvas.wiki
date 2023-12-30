@@ -8,7 +8,7 @@ In an nutshell, these are the biggest changes:
  * `Collision.getChildrenUnderPoint()` is renamed to `Collision.getChildrenInArea()`
  * `Sprite.draw()` no longer receives a reference to the Canvas context, but rather an `IRenderer` instance. All context calls should be replaced with public methods of the IRenderer API
  * `CanvasRenderingContext2D.drawImage()`-calls with the 9-arity version of the method should be replaced with `IRenderer.drawCroppedImage()`
- * `Sprite.setBitmap()` no longer exists and should be replaced with `Sprite.setResource()` instead. This means using the `loadResource` method of the `Canvas` class to register resources first
+ * `Sprite.setBitmap()` no longer exists and should be replaced with `Sprite.setResource()` instead. This means using the `loadResource` method of the `Canvas` class to [register resources](https://github.com/igorski/zCanvas/wiki/Managing-Canvas-resources) first
  * several protected properties of the `Canvas` and `Sprite` classes have been renamed. But you should only really use the getter / setter accessors anyway (!)
 
 ## Legacy API
@@ -164,20 +164,20 @@ getHeight(): number
 Retrieves the height of the canvas.
 
 ```ts
-setDimensions( width: number, height: number )
+setDimensions( width: number, height: number ): void
 ```
 
 Updates the dimensions of the canvas to match the given width and height.
 
 ```ts
-setViewport( width: number, height: number )
-panViewport( x: number, y: number, broadcast?: boolean = false )
+setViewport( width: number, height: number ): void
+panViewport( x: number, y: number, broadcast?: boolean = false ): void
 ```
 
 Define the optional viewport in which the Canvas contents will be rendered. The viewport is defined as a bounding box. When no defined, the Canvas is rendered in its entiriety. See [Rendering large content within a fixed viewport](https://github.com/igorski/zCanvas/wiki/Rendering-large-content-within-a-fixed-viewport).
 
 ```ts
-setBackgroundColor( value: string )
+setBackgroundColor( value: string ): void
 ```
 
 Sets a background color for the canvas. Given value (string) can be either hexadecimal (e.g. _#FF0000_) or RGBA (e.g. _rgba(255,0,0,1)_). By default zCanvas is constructed with a transparent background.
@@ -189,7 +189,7 @@ isAnimatable(): boolean
 Returns whether the zCanvas is animatable (when false, the zCanvas will require manual rendering when changing its visual contents by invoking the _invalidate()_-method directly or via addition/removal of children in the display list).
 
 ```ts
-setAnimatable( value: boolean )
+setAnimatable( value: boolean ): void
 ```
 
 Sets the animatable state to boolean _value_. When true, the canvas will now render on each _requestAnimationFrame_. When false, only when _invalidate()_ is invoker either directly or via addition/removal of children in the display list).
@@ -213,13 +213,13 @@ A safe method to draw the contents of given HTMLImageElement _imageSource_ onto 
 The remaining arguments are optional and should be used when you want to render only a specific part of given source image (as opposed to rendering the entire image). _aOptSourceX_ and _aOptSourceY_ define this alternative rectangle's coordinate (relative to the contents of _imageSource_) and _aOptSourceWidth_ and _aOptSourceHeight_ define the dimensions of the alternative rectangle (relative to the contents of _imageSource_).
 
 ```ts
-scale( xFactor: number, yFactor?: number )
+scale( xFactor: number, yFactor?: number ): void
 ```
 
 Scale the contents of the canvas by given factors (_yFactor_ will default to match _xFactor_ when not specified). This can be used to create a full-screen canvas where the content is in fact at a smaller scale (for instance: for a pixel art type game you can afford to have the canvas be at a low resolution and use this method to fill the screen - you might want to disable smoothing there for crisp results -).
 
 ```ts
-stretchToFit( value: boolean )
+stretchToFit( value: boolean ): void
 ```
 
 Given boolean _value_ indicates whether the canvas should stretch to fit the available window dimensions. When true, the _width_ and _height_ defined in the constructor/_setDimensions()_ is used to calculate the dominant axis in relation to the actual window width and height. The canvas will blow up to fill the screen without distorting the canvas contents and _getWidth()_ and _getHeight()_ will return the calculated dimensions. Note: the canvas container must have the correct CSS positioning to make it actually full screen (e.g. mind the margins and paddings of parent containers!)
@@ -227,7 +227,7 @@ Given boolean _value_ indicates whether the canvas should stretch to fit the ava
 Unless _stretchToFit_ was specified during construction of the Canvas, this method has to be invoked manually whenever the orientation/window size changes. Only call this manually when you desire to maintain this logic on your own terms.
 
 ```ts
-dispose()
+dispose(): void
 ```
 
 Invoking this method will clean up all listeners attached to the canvas and in turn invoke the disposal of all added children.
@@ -277,63 +277,38 @@ Not passing an bitmap will result in nothing being rendered on the canvas (unles
 
 ```ts
 getDraggable(): boolean
+setDraggable( value: boolean, optionalKeepInBounds: boolean = false ): void
 ```
 
-Query whether this sprite is draggable.
-
-```ts
-setDraggable( value: boolean, optionalKeepInBounds: boolean = false )
-```
-
-Toggle the draggable mode of this sprite. If boolean _value_ is true, this sprite listens to mouse / touch events and can be dragged as long as the mouse / touch pointer is held down. _optionalKeepInBounds_ is another boolean indicating whether this sprites must remain within the bounds of: either the _zCanvas.canvas_ or the manually set constraint (more on the constraint later), this prevents the sprite from being moved off-screen.
+Get/set the draggable mode of this sprite. If boolean _value_ is true, this sprite listens to mouse / touch events and can be dragged as long as the mouse / touch pointer is held down. _optionalKeepInBounds_ is another boolean indicating whether this sprites must remain within the bounds of: either the _zCanvas.canvas_ or the manually set constraint (more on the constraint later), this prevents the sprite from being moved off-screen.
 
 ```ts
 getX(): number
+setX( value: number ): void
 ```
 
-Returns the x-coordinate of the sprites bounding box.
-
-```ts
-setX( value: number )
-```
-
-Sets the x-coordinate (number) of the bounding box of the sprite.
+Get and set the x-coordinate of the bounding box of the sprite.
 
 ```ts
 getY(): number
+setY( value: number ): void
 ```
 
-Returns the y-coordinate (number) of the sprites bounding box.
-
-```ts
-setY( value: number )
-```
-
-Sets the y-coordinate (number) of the sprites bounding box.
+Get and set the y-coordinate of the sprites bounding box.
 
 ```ts
 getWidth(): number
+setWidth( value: number ): void
 ```
 
-Returns the width of the bounding box the sprite occupies on the canvas.
-
-```ts
-setWidth( value: number )
-```
-
-Sets the width (number) of the sprite. This will also adjust the existing x coordinate to keep the sprites center relative to the old width.
+Get and set the width of the sprite. This will also adjust the existing x coordinate to keep the sprites center relative to the old width.
 
 ```ts
 getHeight(): number
+setHeight( value: number ): void
 ```
 
-Returns the height of the bounding box the sprite occupies on the canvas.
-
-```ts
-setHeight( value: number )
-```
-
-Sets the height (number) of the sprite. This will also adjust the existing y coordinate to keep the sprites center relative to the old height.
+Get and set the height of the sprite. This will also adjust the existing y coordinate to keep the sprites center relative to the old height.
 
 ```ts
 getBounds(): { left: number, top: number, width: number, height: number }
@@ -342,25 +317,20 @@ getBounds(): { left: number, top: number, width: number, height: number }
 Returns an Object describing the bounding box the sprite occupies on the canvas (contains properties "left" and "top" describing the x- and y-coordinate and properties "width" and "height" describing the width and height).
 
 ```ts
-setBounds( left: number, top: number, width: number, height: number )
+setBounds( left: number, top: number, width: number, height: number ): void
 ```
 
 Sets the bounding box values of the sprite to given numerical values _left_, _top_, _width_ and _height_.
 
 ```ts
 getInteractive(): boolean
+setInteractive( value: boolean ): void
 ```
 
-Whether this sprite is interactive (e.g. will respond to user interactions such as mouse / touch events).
+Get and set the interactive state of the sprite to _value_. When true, this sprite can respond to user interactions such as mouse / touch events.
 
 ```ts
-setInteractive( value: boolean )
-```
-
-Sets the interactive state of the sprite to _value_. When true, this sprite can respond to user interactions such as mouse / touch events.
-
-```ts
-update( timestamp: DOMHighResTimeStamp, framesSinceLastUpdate: number )
+update( timestamp: DOMHighResTimeStamp, framesSinceLastUpdate: number ): void
 ```
 
 This is the method that is invoked by the _zCanvas.canvas_ render cycle just prior to calling the sprites _draw()_-method. This can be used to update the state and properties of the sprite (or its related model) prior to the next render cycle. The value _timestamp_ can be used for calculating properties that should change over time. Using this timestamp has the benefit that no expensive timeouts or intervallic methods have to be used and that your animations will be synced strictly to a clock, which is convenient when the application loses focus (for instance if the user switches tabs in the browser). A likely use case for this method is to update the location of a self-moving Object, or to check for collisions with other sprites and update the state accordingly (more on collision detection [here](https://github.com/igorski/zCanvas/wiki/Collision-detection)).
@@ -370,7 +340,7 @@ _framesSinceLastUpdate_ describes the amount of (requestAnimation)frames that ha
 (!) This method will NOT be invoked if zCanvas has been constructed with a custom _onUpdate_-handler specified.
 
 ```ts
-draw( canvasContext: CanvasRenderingContext2D, viewport: object = null )
+draw( canvasContext: CanvasRenderingContext2D, viewport: object = null ): void
 ```
 
 This is the method that will actually render the sprite onto the _zCanvas.canvas_ so we can actually see it on screen. This method shouldn't be invoked manually as it is invoked by the zCanvas' render cycle. The _canvasContext_ is a reference to the 2D-context of the canvas on which we can render the visual representation of the sprite, _viewport_ is a reference to the zCanvas viewport (when defined). By default, this method will render the contents of the sprites associated Bitmap at the sprites bounding box relative to the canvas / optional viewport position. If a spritesheet was defined for the sprite, this method will render the appropriate tile in the Bitmap.
@@ -415,13 +385,13 @@ getBitmap(): HTMLImageElement|HTMLCanvasElement
 Retrieves the HTMLImageElement or HTMLCanvasElement that describes the sprites contents.
 
 ```ts
-setBitmap( image: string|HTMLImageElement|HTMLCanvasElement, optionalNewWidth: number, optionalNewHeight: number ) : Promise
+setBitmap( image: string|HTMLImageElement|HTMLCanvasElement, optionalNewWidth: number, optionalNewHeight: number ) : Promise<void>
 ```
 
 Updates / replaces the image contents of the sprite (for instance: to swap spritesheets). Like in the constructor, _image_ can be either a String, HTMLImageElement or HTMLCanvasElement. _optionalNewWidth_ and _optionalNewHeight_ are numerical values which can be supplied in case the bounding box dimensions of the sprite are to be altered to match the new image source. Note: this method is async when given _image_ is an Image element or String data source (as it needs to be resolved first to verify the actual dimensions). Use _async/await_ syntax in the case your code requires the bitmap to be ready (the zCanvas render routine will automatically update when the image has loaded).
 
 ```ts
-setSheet( sheet: Array<Object>, width?: number, height?: number )
+setSheet( sheet: Array<Object>, width?: number, height?: number ): void
 ```
 
 Updates / replace the sheet description of the sprite. Like in the constructor, _sheet_ is an Array of _{ row: number, col: number, amount: number, fpt: 5, onComplete: Function }_ objects. _width_ and _height_ describe the size of each individual tile within the sheet. When not provided, these default to the Sprite bounds. See [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation) for more details.
@@ -433,7 +403,7 @@ switchAnimation( sheetIndex: number )
 Switches the current animation that should be playing in this sprites spritesheet. Given number _sheetIndex_ defines the index in this sprites _sheet_-Array to use (also see [Spritesheet based animation](https://github.com/igorski/zCanvas/wiki/Spritesheet-based-animation))
 
 ```ts
-setParent( anotherSprite: Sprite|Canvas )
+setParent( anotherSprite: Sprite|Canvas ): void
 ```
 
 Sets a reference to the parent sprite in case this sprite is stacked onto the display list of another sprite. Should never be invoked manually but is invoked automatically during _addChild()_ / _removeChild()_-operations.
@@ -445,13 +415,13 @@ getParent(): Sprite|Canvas
 If the sprite is stacked onto the display list of another sprite, this returns the parent sprite. If the sprite was added directly onto the _zCanvas.canvas_ display list, it will return the canvas. If the sprite is not present on any display list, this will return _null_.
 
 ```ts
-setCanvas( zCanvas: Canvas )
+setCanvas( zCanvas: Canvas ): void
 ```
 
 Stores a reference to the _zCanvas.canvas_ instance that will be rendering this sprite.
 
 ```ts
-setConstraint( left: number, top: number, width: number, height: number )
+setConstraint( left: number, top: number, width: number, height: number ): void
 ```
 
 A sprite can be constrained in its movement (when dragging) to ensure it remains within desired boundaries. A parent constraint specifies the boundaries of this sprites "container". this constraint will by default be equal to the _zCanvas.canvas_ dimensions (when _setCanvas()_ is invoked) but this method can be invoked to override it to a custom Rectangle where numerical values _aLeft_ and _aTop_ describe its x- and y-coordinates and _aWidth_ and _aHeight_ describe its dimensions.
@@ -499,7 +469,7 @@ contains( childSprite: Sprite ): boolean
 Whether the given sprite is present on this sprites display list.
 
 ```ts
-dispose()
+dispose(): void
 ```
 
 Invoking this method will remove this sprite from its parents display list, clean up this sprites display list as well as recursively invoke the disposal of all its children.
@@ -509,31 +479,31 @@ Invoking this method will remove this sprite from its parents display list, clea
 These are invoked by the _zCanvas.canvas_ when applicable (for instance "_handleMove()_" is invoked when the draggable state of the sprite is set to true). As such you don't have to add custom event listeners to a sprite, but can override these methods in your sprite instances / deriving classes.
 
 ```ts
-handlePress( x: number, y: number )
+handlePress( x: number, y: number ): void
 ```
 
 Invoked when the user clicks / touches this sprite. This should be seen as a "down" handler. x and y describe the coordinates of the pointer during the interaction.
 
 ```ts
-handleRelease( x: number, y: number )
+handleRelease( x: number, y: number ): void
 ```
 
 Invoked when the user releases the click / touch of this sprite. This should be seen as a "up" handler. x and y describe the coordinates of the pointer during the interaction.
 
 ```ts
-handleClick()
+handleClick(): void
 ```
 
 Invoked when the user clicks / taps this sprite. This indicates press and release have followed each other within a 250 ms window.
 
 ```ts
-handleMove( x: number, y: number )
+handleMove( x: number, y: number ): void
 ```
 
 Invoked when the user moves the mouse / touch pointer when the pointer is held down (i.e. "_handleRelease()_" hasn't fired) and the sprite is draggable. x and y correspond the coordinates of the pointer. When bounds or constraints have been imposed the default behaviour of this method will ensure the sprite remains within the visible area of the zCanvas. You're likely not going to override this unless you really know what it is you want to achieve ;)
 
 ```ts
-handleInteraction( x: number, y: number, event: Event )
+handleInteraction( x: number, y: number, event: Event ): void
 ```
 
 Invoked by _zCanvas.canvas_ whenever the user interacts with the canvas, this method basically performs internal checks to see whether the user interaction applies to this sprite (for instance : to start dragging). This method is only to be overridden when you need very custom behaviour in your sprite. In most cases, it will suffice to override the above handlers instead.
