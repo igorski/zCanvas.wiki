@@ -31,12 +31,12 @@ _*with the exception of `scale()` where the _yScale_ value is optional and will 
 
 ### Blending operations
 
-```
+```ts
 setBlendMode( type: GlobalCompositeOperation ): void
 setAlpha( value: number ): void
 ```
 
-Operations to change the blend or transparency of the content prior to drawing. Before using these the renderer should `save()` the current state and after use the renderer should `restore()` its state.
+Operations to change the blend or transparency of the content prior to drawing. Before using these the renderer should `save()` the current state and afterwards the renderer should `restore()` its state.
 
 ### Draw commands
 
@@ -55,7 +55,7 @@ type DrawProps = {
 };
 ```
 
-Where _scale, rotation*, alpha and blendMode_ should speak for themselves. _pivot_ is an optional Point around which rotation will be applied (when undefined, all rotation will by default be around the center of the drawn graphic). _safeMode_ can optionally be set to true to ensure that drawing operations don't overflow the Canvas range (its preferred to perform `isVisible( viewport )`-checks prior to rendering to ensure content is visible, use this flag only when you are uncertain of the result of your draw command).
+Where _scale, rotation*, alpha and blendMode_ should speak for themselves. _pivot_ is an optional Point around which rotation will be applied (when undefined, all rotation will by default be around the center of the drawn graphic). _safeMode_ can optionally be set to true to ensure that drawing operations don't overflow the Canvas range with negative indices (its however preferred to perform `isVisible( viewport )`-checks prior to rendering to ensure content is visible, use this flag only when you are uncertain of the result of your draw command).
 
 _*rotation is applied in degrees_.
 
@@ -68,7 +68,7 @@ type StrokeProps = {
 };
 ```
 
-where _color_ is a hex/RGBA string defining the stroke color and size its width in pixels.
+where _color_ is a hex/RGBA string defining the stroke color and _size_ the stroke width in pixels.
 
 ```ts
 drawPath( points: Point[], color?: ColorOrTransparent, stroke?: StrokeProps ): void;
@@ -83,18 +83,35 @@ clearRect( x: number, y: number, width: number, height: number, props?: DrawProp
 Clears a rectangular area at given bounding box (effectively erasing content).
 
 ```ts
-drawRect( x: number, y: number, width: number, height: number, color?: ColorOrTransparent, stroke?: StrokeProps, props?: DrawProps ): void
+drawRect(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    color?: ColorOrTransparent,
+    stroke?: StrokeProps,
+    props?: DrawProps
+): void
 ```
 
 Draws a rectangular shape defined by the provided bounding box. If color isn't _"transparent"_, provided color string (hex, RGBA) will be used to fill the shape. Optional _StrokeProps_ can be supplied to draw an outline for the shape.
 
 ```ts
-drawRoundRect( x: number, y: number, width: number, height: number, radius: number, color?: ColorOrTransparent, stroke?: StrokeProps, props?: DrawProps ): void
+drawRoundRect(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    radius: number,
+    color?: ColorOrTransparent,
+    stroke?: StrokeProps,
+    props?: DrawProps
+): void
 ```
 
 Draws a rounded rectangular shape defined by the provided bounding box and radius. If color isn't _"transparent"_, provided color string (hex, RGBA) will be used to fill the shape. Optional _StrokeProps_ can be supplied to draw an outline for the shape.
 
-_*this is not supported in Safari version below version 16_
+_*this is not supported in Safari versions below version 16_
 
 ```ts
 drawCircle( x: number, y: number, radius: number, color?: string, stroke?: StrokeProps, props?: DrawProps ): void
@@ -210,3 +227,5 @@ draw( renderer: IRenderer, viewport?: Viewport ): void {
     renderer.drawPath( points, "red" );
 }
 ```
+
+The same applies for instances of `StrokeProps` or `TextProps`. Reuse objects instead of redeclaring them on each render.
