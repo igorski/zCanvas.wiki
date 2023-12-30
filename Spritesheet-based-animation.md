@@ -1,6 +1,6 @@
 # Sprite sheets
 
-A _Sprite_ instance always references a _single resource. However it is not unlikely that you want to have different visual states for your Sprite if you're for instance creating a game, perhaps you will even be showing animations, for this purpose a _sprite sheet_ is your friend!
+A _Sprite_ instance always references a _single_ resource. However it is not unlikely that you want to have different visual states for your Sprite if you're for instance creating a game, perhaps you will even be showing animations, for this purpose a _sprite sheet_ is your friend!
 
 ## Sprite sheets for dummies
 
