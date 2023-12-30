@@ -74,7 +74,7 @@ where _color_ is a hex/RGBA string defining the stroke color and _size_ the stro
 drawPath( points: Point[], color?: ColorOrTransparent, stroke?: StrokeProps ): void;
 ```
 
-Draws a shape defined by the coordinates in provided _points_ list. If color isn't _"transparent"_, provided color string (hex, RGBA) will be used to fill the shape. Optional _StrokeProps_ can be supplied to draw an outline for the shape.
+Draws a shape defined by the coordinates in provided _points_ list. If _color_ isn't _"transparent"_ the provided color string (hex, RGBA) will be used to fill the shape. Optional _StrokeProps_ can be supplied to draw an outline for the shape. The list of points does not need to be a closed shape, as such you can also draw open polygons or lines with this method.
 
 ```ts
 clearRect( x: number, y: number, width: number, height: number, props?: DrawProps ): void;
