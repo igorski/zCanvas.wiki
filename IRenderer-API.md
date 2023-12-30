@@ -14,13 +14,164 @@ The _renderer_ instance here will be used to batch draw commands on, which will 
 
 The public methods of the `IRenderer` interface are : 
 
-_TODO_
+### State changing operations
 
-## Performance
+```ts
+save(): void
+restore(): void
+translate( x: number, y: number ): void
+scale( xScale: number, yScale?: number ): void
+rotate( angleInRadians: number ): void;
+transform( a: number, b: number, c: number, d: number, e: number, f: number ): void;
+```
 
-In order to maintain a performant render cycle you should always minimize the amount of work the Canvas should do. This includes making state changes to the Canvas context. Instead of doing a sequence of `translate()`, `rotate()`, `scale()` and `translate` to set a transformation, use `transform()` instead.
+These are equal* to the functions of the same name in the `CanvasRenderingContext2D` API. These operations basically change the state of the Canvas context in order to draw content with a transformation applied. It is recommended to only use these when you are creating an extremely custom sequence of drawing operations. All of these are automatically applied in a highly performant manner by supplying `DrawProps` to any of the draw commands listed below.
 
-When possible, use the built-in drawing methods allowing with the `DrawProps` object to render transformed content.
+_*with the exception of `scale()` where the _yScale_ value is optional and will default to use _xScale_ when not provided)_
+
+### Blending operations
+
+```
+setBlendMode( type: GlobalCompositeOperation ): void
+setAlpha( value: number ): void
+```
+
+Operations to change the blend or transparency of the content prior to drawing. Before using these the renderer should `save()` the current state and after use the renderer should `restore()` its state.
+
+### Draw commands
+
+Abstractions to perform common drawing operations on the Canvas context. Note that using these commands in series are completely safe operations that require no manual `save()` or `restore()` operations on the renderers context. It's all taken care of under the hood.
+
+Some methods accept a `DrawProps` object. This object declares an interface to perform transformations prior to drawing the image. This object can be accessed calling `getDrawProps()` inside the _Sprite_ class. Its definition is:
+
+```ts
+type DrawProps = {
+    scale: number;
+    rotation: number;
+    alpha: number;
+    blendMode?: GlobalCompositeOperation;
+    pivot?: Point;
+    safeMode?: boolean;
+};
+```
+
+Where _scale, rotation*, alpha and blendMode_ should speak for themselves. _pivot_ is an optional Point around which rotation will be applied (when undefined, all rotation will by default be around the center of the drawn graphic). _safeMode_ can optionally be set to true to ensure that drawing operations don't overflow the Canvas range (its preferred to perform `isVisible( viewport )`-checks prior to rendering to ensure content is visible, use this flag only when you are uncertain of the result of your draw command).
+
+_*rotation is applied in degrees_.
+
+Some methods can draw an outline, as defined by the optional `StrokeProps` object:
+
+```ts
+type StrokeProps = {
+    color: string;
+    size: number;
+};
+```
+
+where _color_ is a hex/RGBA string defining the stroke color and size its width in pixels.
+
+```ts
+drawPath( points: Point[], color?: ColorOrTransparent, stroke?: StrokeProps ): void;
+```
+
+Draws a shape defined by the coordinates in provided _points_ list. If color isn't _"transparent"_, provided color string (hex, RGBA) will be used to fill the shape. Optional _StrokeProps_ can be supplied to draw an outline for the shape.
+
+```ts
+clearRect( x: number, y: number, width: number, height: number, props?: DrawProps ): void;
+```
+
+Clears a rectangular area at given bounding box (effectively erasing content).
+
+```ts
+drawRect( x: number, y: number, width: number, height: number, color?: ColorOrTransparent, stroke?: StrokeProps, props?: DrawProps ): void
+```
+
+Draws a rectangular shape defined by the provided bounding box. If color isn't _"transparent"_, provided color string (hex, RGBA) will be used to fill the shape. Optional _StrokeProps_ can be supplied to draw an outline for the shape.
+
+```ts
+drawRoundRect( x: number, y: number, width: number, height: number, radius: number, color?: ColorOrTransparent, stroke?: StrokeProps, props?: DrawProps ): void
+```
+
+Draws a rounded rectangular shape defined by the provided bounding box and radius. If color isn't _"transparent"_, provided color string (hex, RGBA) will be used to fill the shape. Optional _StrokeProps_ can be supplied to draw an outline for the shape.
+
+_*this is not supported in Safari version below version 16_
+
+```ts
+drawCircle( x: number, y: number, radius: number, color?: string, stroke?: StrokeProps, props?: DrawProps ): void
+```
+
+Draws a circle defined by the provided coordinate and radius. If color isn't _"transparent"_, provided color string (hex, RGBA) will be used to fill the shape. Optional _StrokeProps_ can be supplied to draw an outline for the shape.
+
+```ts
+drawImage(
+    resourceId: string,
+    x: number,
+    y: number,
+    width?: number,
+    height?: number,
+    props?: DrawProps,
+): void
+```
+
+Draws an image (registered in the Canvas under provided _resourceId_) at given coordinates. This method acts as the 3 and 5-arity version of the [CanvasRenderingContext2D drawImage](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage) methods.
+When _width_ and _height_ are supplied, the image is scaled. Otherwise it is rendered at its original size.
+
+```ts
+drawImageCropped(
+    resourceId: string,
+    sourceX: number,
+    sourceY: number,
+    sourceWidth: number,
+    sourceHeight: number,
+    destinationX: number,
+    destinationY: number,
+    destinationWidth: number,
+    destinationHeight: number,
+    props?: DrawProps,
+): void
+```
+
+Draws an image (registered in the Canvas under provided _resourceId_) at given coordinates. This method acts as the 9-arity version of the [CanvasRenderingContext2D drawImage](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage) methods. Using this method it is possible to render a smaller subset of the image (defined by _source_ coordinates and size) onto a specific area of the Canvas (defined by _destination_ coordinates and size).
+
+```ts
+drawText( text: TextProps, x: number, y: number, props?: DrawProps ): void
+```
+
+Renders text defined by given `TextProps` object at the provided coordinates. Text can be multiline (separated by newlines). The definition of the TextProps interface is:
+
+```ts
+type TextProps = {
+    text: string;
+    color: string;
+    font?: string;
+    size?: number;
+    unit?: string;
+    lineHeight?: number;
+    spacing?: number;
+    center?: boolean;
+};
+```
+
+Where _color_ can be a hex or RGBA string, _font_ is the name of the font (you can load CSS fonts as usual, which will then automatically become available to the Canvas context), _size_ is the numerical size of the font, _unit_ is the size unit (e.g. _px, pt, ex, em, mm, %_ anything also supported in CSS, basically). _lineHeight_ specifies the height of each line (will otherwise be derived from the font metrics), _spacing_ specifies the space between each letter (defaults to using the font metrics)_ and _center_ describes whether the rendered text should be centered at the coordinates provided to the `drawText()` method.
+
+**NOTE:** _Rendering text is an expensive operation and is not recommended when the Canvas is repeatedly rendering / animated._
+
+### Pattern drawing
+
+```ts
+createPattern( resourceId: string, repetition: "repeat" | "repeat-x" | "repeat-y" | "no-repeat" ): void
+drawPattern( patternResourceId: string, x: number, y: number, width: number, height: number ): void
+```
+
+You can also create repeated patterns from asset resources. Prior to calling `drawPattern()` you must first create the pattern using `createPattern()` (only once in the Canvas lifetime).
+
+When drawing, _patternResourceId_ is equal to the _resourceId_ for the pattern source provided to the `createPattern` function. The pattern will be drawn at provided coordinates and cover the provided dimensions.
+
+## Performance considerations
+
+In order to maintain a performant render cycle you should always minimize the amount of work the Canvas should do. This includes making state changes to the Canvas context. Instead of doing a sequence of `translate()`, `rotate()`, `scale()` and `translate()` to set a transformation, use a single `transform()` instead.
+
+When possible, use the built-in drawing methods allowing the `DrawProps` object to render transformed content by setting up the preparation for you.
 
 Don't draw things that aren't visible (always check `Sprite.isVisible( viewport )` for an early exit when overriding the Sprite's `draw()`-method).
 
@@ -35,7 +186,7 @@ draw( renderer: IRenderer, viewport?: Viewport ): void {
         // allocate new Point on each loop iteration
         points.push({ x: i, y: i * Math.random() });
     }
-    renderer.drawPath( points, "red );
+    renderer.drawPath( points, "red" );
 }
 ```
 
@@ -56,6 +207,6 @@ draw( renderer: IRenderer, viewport?: Viewport ): void {
         point.x = i;
         point.y = i * Math.random();
     }
-    renderer.drawPath( points, "red );
+    renderer.drawPath( points, "red" );
 }
 ```
