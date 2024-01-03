@@ -70,6 +70,12 @@ disposeResource( id: string ): void
 Unregisters a previously registered resource and frees allocated memory.
 
 ```ts
+getContent( resourceId?: string ): Promise<HTMLCanvasElement>
+```
+
+Retrieves a new Canvas instance that represent the current visual state of either _the entire Canvas_ (when no _resourceId_ is provided) or of the Bitmap resource registered under _resourceId_ when provided. The resulting Canvas dimensions will be equal to the source content. This method can be used when necessary to create a snapshot of the Canvas contents or when needing to do manipulations on 2D context or ImageData.
+
+```ts
 getRenderer(): IRenderer
 ```
 
