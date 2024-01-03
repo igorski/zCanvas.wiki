@@ -122,7 +122,7 @@ Verifies whether the Sprite is currently visible. When _viewport_ is undefined, 
 insideBounds( x: number, y: number ): boolean
 ```
 
-Verifies whether given coordinate is inside the Sprites bounds. This is used internally by `handleInteraction()` to determine whether a Sprite should respond to an event.
+Verifies whether given coordinate is inside the Sprites bounds. This is used internally by `handleInteraction()` to determine whether a Sprite should respond to an event. This takes transformations into account.
 
 ```ts
 collidesWith( anotherSprite: Sprite ): boolean
