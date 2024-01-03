@@ -65,10 +65,13 @@ Some methods can draw an outline, as defined by the optional `StrokeProps` objec
 type StrokeProps = {
     color: string;
     size: number;
+    close?: boolean;
+    dash?: number[];
+    cap?: "butt" | "round" | "square";
 };
 ```
 
-where _color_ is a hex/RGBA string defining the stroke color and _size_ the stroke width in pixels.
+where _color_ is a hex/RGBA string defining the stroke color and _size_ the stroke width in pixels. You can optionally provide a value for _close_ in order to close the path (connecting the last point to the first) before drawing. _dash_ is an Array of numbers which can be used to create a line with dashed patterns. _cap_ specifies the line cap to use on the line ends.
 
 ```ts
 drawPath( points: Point[], color?: ColorOrTransparent, stroke?: StrokeProps ): void;
@@ -118,6 +121,12 @@ drawCircle( x: number, y: number, radius: number, color?: string, stroke?: Strok
 ```
 
 Draws a circle defined by the provided coordinate and radius. If color isn't _"transparent"_, provided color string (hex, RGBA) will be used to fill the shape. Optional _StrokeProps_ can be supplied to draw an outline for the shape.
+
+```ts
+drawEllipse( x: number, y: number, xRadius: number, yRadius: number, color?: string, stroke?: StrokeProps, props?: DrawProps ): void
+```
+
+Same as `drawCircle()` except this supports elliptical shapes.
 
 ```ts
 drawImage(
@@ -183,6 +192,16 @@ drawPattern( patternResourceId: string, x: number, y: number, width: number, hei
 You can also create repeated patterns from asset resources. Prior to calling `drawPattern()` you must first create the pattern using `createPattern()` (only once in the Canvas lifetime).
 
 When drawing, _patternResourceId_ is equal to the _resourceId_ for the pattern source provided to the `createPattern` function. The pattern will be drawn at provided coordinates and cover the provided dimensions.
+
+### Blitting
+
+```ts
+drawImageData( imageData: ImageData, x: number, y: number, sourceX?: number, sourceY?: number, destWidth?: number, destHeight?: number ): void
+```
+
+Draws the contents of supplied _imageData_ at the specified coordinates. Optionally draws a subset (by specifying _sourceX|Y_ and _destWidth|Height_) of the ImageData object.
+
+**NOTE** This method is not recommended to be used on each frame of an animated zCanvas (as getting ImageData and passing it between contexts is reasonably CPU intensive). Cache a resource Bitmap instead and use `drawImage(Cropped)` in that case.
 
 ## Performance considerations
 
