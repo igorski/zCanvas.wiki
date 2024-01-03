@@ -201,7 +201,7 @@ drawImageData( imageData: ImageData, x: number, y: number, sourceX?: number, sou
 
 Draws the contents of supplied _imageData_ at the specified coordinates. Optionally draws a subset (by specifying _sourceX|Y_ and _destWidth|Height_) of the ImageData object.
 
-**NOTE** This method is not recommended to be used on each frame of an animated zCanvas (as getting ImageData and passing it between contexts is reasonably CPU intensive). Cache a resource Bitmap instead and use `drawImage(Cropped)` in that case.
+**NOTE** This method is not recommended to be used on each frame of an animated zCanvas (as getting ImageData and passing it between contexts is reasonably CPU intensive). Cache a resource Bitmap instead and use `drawImage|Cropped()` in that case.
 
 ## Performance considerations
 
@@ -211,7 +211,7 @@ When possible, use the built-in drawing methods allowing the `DrawProps` object 
 
 Don't draw things that aren't visible (always check `Sprite.isVisible( viewport )` for an early exit when overriding the Sprite's `draw()`-method).
 
-Apart from being aware of the impact of drawing operations, also ensure that you minimize the impact of the garbage collector. If you for instance repeatedly draw an Array of Points as a line, consider keeping the Array constant and the Coordinates pooled. By keeping strong references to objects that will be reused, these are not eligible for garbage collection and keep both memory pressure and performance equal.
+Apart from being aware of the impact of drawing operations, also ensure that you minimize the impact of the garbage collector. If you for instance repeatedly draw an Array of Points as a line, consider keeping the Array constant and its Points pooled. By keeping strong references to objects that will be reused, these are not eligible for garbage collection and keep both memory pressure and performance equal.
 
 E.g., don't do : 
 
