@@ -35,7 +35,7 @@ interface CanvasProps {
 
 * `width` and `height` define the dimensions as numbers (defaults to 300 x 300 pixels)
 * `fps` defines the frame rate of the canvas, this will default to 60 and only applies when the Canvas _animates_
-* `backgroundColor` defines the background color of the canvas, by default this will be transparent (also see `setBackgroundColor()`)
+* `backgroundColor` defines the background color of the canvas, by default this will be transparent (also see `setBackgroundColor()`). It is recommended to provide a background color when your Canvas will always have an opaque background (e.g. background image) as this provides a slight performance improvement.
 * `animate` is a boolean value that indicates whether the canvas will redraw its contents constantly (on every animation frame, when true) or require the user to invoke a render manually (using `invalidate()`). When creating visual content within the context of a animation/game loop you'd likely want this to be true
 * `smoothing` specifies whether or not to use smoothing (true by default, better for photos) or not (better for pixel art)
 * `stretchToFit` specifies whether or not the Canvas should stretch to fill the window (defaults to false). See `stretchToFit()`
