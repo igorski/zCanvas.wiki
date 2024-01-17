@@ -22,7 +22,7 @@ The `update()` methods of your [sprites](https://github.com/igorski/zCanvas/wiki
 update( timestamp: DOMHighResTimeStamp, framesSinceLastUpdate: number ): void
 ```
 
-As the _timestamp_ argument is specified within the linked Wiki pages, we are going to focus on the _framesSinceLastUpdate_ argument here: basically this number specifies the amount of frames that have elapsed since the current and last time `update()` was invoked. The purpose for this is that this value can be used as a scalar for all step based calculations done in your update handlers. Ideally this value is 1, but in reality the value (_and consequently the possibility whether you want to ignore it or not_) can differ depending on one of the following two scenarios:
+As the _timestamp_ argument is specified within the linked Wiki pages, we are going to focus on the _framesSinceLastUpdate_ argument here: basically this number specifies the amount of frames that have elapsed since the current and last time `update()` was invoked. The purpose for this is that this value can be used as a scalar for all step based calculations done in your update handlers. Ideally this value is 1, but in reality (_and consequently the possibility whether you want to ignore it or not_) the value is fractional and can differ depending on one of the following two scenarios:
 
 ### "I want 60 fps"
 
@@ -38,7 +38,7 @@ SpriteInstance.update( timestamp: DOMHighResTimeStamp, framesSinceLastUpdate: nu
 
 Simple enough (and also the way [Demo #2](https://rawgit.com/igorski/zcanvas/master/examples/demo2.html) works). Please do read about the following scenario though, because you might want to consider the possibility that _frames can be dropped when your device is under stress_ :
 
-### "I want to throttle speeds or support low powered devices"
+### "I want to throttle speeds or support low refresh setups"
 
 Okay, maybe you don't want 60 fps because you are:
 
