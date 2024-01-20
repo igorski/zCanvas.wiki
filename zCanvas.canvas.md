@@ -238,6 +238,12 @@ getCoordinate(): DOMRect
 Retrieves the bounding box of the Canvas' HTML element inside the DOM.
 
 ```ts
+pause( isPaused: boolean ):void
+```
+
+Pauses the render cycle of an animated Canvas. When paused, no `update()` or `draw()` calls are made to the Sprites, essentially freezing the Canvas. Note: zCanvas automatically pauses rendering when the page isn't visible (for instance user opens different tab), and automatically unpauses when visibility returns.
+
+```ts
 dispose(): void
 ```
 
