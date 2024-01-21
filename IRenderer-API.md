@@ -207,9 +207,11 @@ Draws the contents of supplied _imageData_ at the specified coordinates. Optiona
 
 In order to maintain a performant render cycle you should always minimize the amount of work the Canvas should do. This includes making state changes to the Canvas context. Instead of doing a sequence of `translate()`, `rotate()`, `scale()` and `translate()` to set a transformation, use a single `transform()` instead.
 
-When possible, use the built-in drawing methods allowing the `DrawProps` object to render transformed content by setting up the preparation for you.
+When possible, use the built-in zCanvas drawing methods allowing the `DrawProps` object to render transformed content by setting up the preparation for you.
 
 Don't draw things that aren't visible (always check `Sprite.isVisible( viewport )` for an early exit when overriding the Sprite's `draw()`-method).
+
+When the destination size of your images is fixed, ensure that your source image is _already of the same size_ (e.g. don't use a 1000 x 1000 image if you will only render at 75 x 75), this minimizes work for the Canvas renderer (no interpolation and aliasing considerations need to be made).
 
 Apart from being aware of the impact of drawing operations, also ensure that you minimize the impact of the garbage collector. If you for instance repeatedly draw an Array of Points as a line, consider keeping the Array constant and its Points pooled. By keeping strong references to objects that will be reused, these are not eligible for garbage collection and keep both memory pressure and performance equal.
 
