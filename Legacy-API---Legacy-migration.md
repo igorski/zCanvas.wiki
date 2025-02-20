@@ -6,7 +6,7 @@ In an nutshell, these are the biggest changes:
 
  * `Collision` is no longer a separate export of the zcanvas package, but a property of the `Canvas` class
  * `Collision.getChildrenUnderPoint()` is renamed to `Collision.getChildrenInArea()`
- * `Sprite.draw()` no longer receives a reference to the Canvas context, but rather an `IRenderer` instance. All context calls should be replaced with public methods of the IRenderer API
+ * `Sprite.draw()` no longer receives a reference to the Canvas context, but rather an `IRenderer` instance. All context calls should be replaced with public methods of the [IRenderer API](https://github.com/igorski/zCanvas/wiki/IRenderer-API)
  * `CanvasRenderingContext2D.drawImage()`-calls with the 9-arity version of the method should be replaced with `IRenderer.drawCroppedImage()`
  * `Sprite.setBitmap()` no longer exists and should be replaced with `Sprite.setResource()` instead. This means using the `loadResource` method of the `Canvas` class to [register resources](https://github.com/igorski/zCanvas/wiki/Managing-Canvas-resources) first
  * several protected properties of the `Canvas` and `Sprite` classes have been renamed. But you should only really use the getter / setter accessors anyway (!)
