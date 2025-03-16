@@ -10,16 +10,16 @@ Let's assume that we have a platform-style game with gravity (i.e. our character
 
 ### In general
 
-Instead of querying EVERY game object present in the current scene, it makes more sense to check against the objects that are actually in the vicinity of the sprite. It is illogical to check whether a Sprite collides with an object that is on the other side of the screen. As such, [_Collision_](https://github.com/igorski/zCanvas/wiki/zCanvas.collision) provides a convenience method that will fetch an Array of all Sprites that are present at a certain point:
+Instead of querying EVERY game object present in the current scene, it makes more sense to check against the objects that are actually in the vicinity of the sprite. It is illogical to check whether a Sprite collides with an object that is on the other side of the screen. As such, [_Collision_](https://github.com/igorski/zCanvas/wiki/zCanvas.collision) provides a convenience method that will fetch an Array of all Sprites that are present within a provided rectangle:
 
 ```ts
-Collision.getChildrenUnderPoint(
+Collision.getChildrenInArea(
     spriteList: Sprite[],
-    x :number,
+    x: number,
     y: number,
     width: number,
     height: number,
-    collidablesOnly: boolean = true
+    collidablesOnly?: boolean = false
 ): Sprite[]
 ```
 
